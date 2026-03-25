@@ -1,0 +1,3565 @@
+﻿<!DOCTYPE html>
+
+<html lang="zh-TW">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>台灣騎跡 — 環島行程規劃</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=DM+Mono:wght@400;500&family=Fraunces:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+
+  --bg: #F5F4F0;
+
+  --bg2: #EDECE7;
+
+  --bg3: #E3E1DA;
+
+  --surface: #FFFFFF;
+
+  --border: rgba(0,0,0,0.07);
+
+  --border2: rgba(0,0,0,0.13);
+
+  --text: #1C1B18;
+
+  --text2: #5C5B55;
+
+  --text3: #9C9B93;
+
+  --green: #2E7D52;
+
+  --green2: #3D9A68;
+
+  --green-light: #EAF5EE;
+
+  --green-mid: #A8D8BC;
+
+  --blue: #2563A8;
+
+  --blue-light: #EBF3FB;
+
+  --orange: #C4601A;
+
+  --orange-light: #FDF0E6;
+
+  --red: #B93030;
+
+  --red-light: #FDEAEA;
+
+  --yellow: #B8841A;
+
+  --r: 14px;
+
+  --r-sm: 9px;
+
+  --shadow: 0 1px 8px rgba(0,0,0,0.07);
+
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.1);
+
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.14);
+
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+
+html{scroll-behavior:smooth;}
+
+body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+
+
+
+/* ── HEADER ── */
+
+.app-header{
+
+  display:flex;align-items:center;gap:16px;padding:0 24px;height:64px;
+
+  background:rgba(255,255,255,0.8);backdrop-filter:blur(12px);
+
+  -webkit-backdrop-filter:blur(12px);
+
+  border-bottom:1px solid var(--border);position:sticky;top:0;z-index:1000;
+
+  box-shadow:0 1px 10px rgba(0,0,0,0.03);
+
+}
+
+.logo{font-family:'Fraunces',serif;font-size:18px;font-weight:600;color:var(--green);letter-spacing:-0.02em;white-space:nowrap;}
+
+.logo em{color:var(--text3);font-style:italic;font-size:14px;font-weight:400;font-family:'Noto Sans TC',sans-serif;}
+
+
+
+/* Step nav */
+
+.step-nav{display:flex;align-items:center;gap:0;margin-left:20px;flex:1;overflow-x:auto;scrollbar-width:none;}
+
+.step-nav::-webkit-scrollbar{display:none;}
+
+.snav-item{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text3);cursor:pointer;padding:5px 10px;border-radius:20px;transition:all .2s;white-space:nowrap;border:1.5px solid transparent;user-select:none;}
+
+.snav-item:hover{background:var(--bg2);}
+
+.snav-item.active{background:var(--bg2);color:var(--text);border-color:var(--border2);}
+
+.snav-item.done{color:var(--green);}
+
+.snav-dot{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-family:'DM Mono',monospace;border:1.5px solid currentColor;flex-shrink:0;transition:all .2s;}
+
+.snav-item.done .snav-dot{background:var(--green);color:#fff;border-color:var(--green);}
+
+.snav-item.active .snav-dot{background:var(--text);color:#fff;border-color:var(--text);}
+
+.snav-arrow{width:16px;height:1px;background:var(--border2);margin:0 1px;flex-shrink:0;}
+
+
+
+.header-save{margin-left:auto;padding:7px 16px;border-radius:20px;border:1.5px solid var(--border2);background:var(--surface);font-size:12px;color:var(--text2);cursor:pointer;font-family:'Noto Sans TC',sans-serif;transition:all .15s;white-space:nowrap;flex-shrink:0;}
+
+.header-save:hover{background:var(--bg2);}
+
+
+
+/* ── STEPS WRAP ── */
+
+.steps-wrap{position:relative;}
+
+.step{display:none;}
+
+.step.active{display:block;animation:stepIn .3s cubic-bezier(.25,.46,.45,.94);}
+
+@keyframes stepIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+
+
+/* ── CENTER LAYOUT ── */
+
+.step-center{max-width:660px;margin:0 auto;padding:40px 20px 100px;}
+
+.step-hero{margin-bottom:36px;}
+
+.step-title{font-family:'Fraunces',serif;font-size:28px;font-weight:600;letter-spacing:-0.03em;color:var(--text);line-height:1.2;margin-bottom:8px;}
+
+.step-sub{font-size:14px;color:var(--text2);line-height:1.65;}
+
+.step-progress{margin-top:16px;display:flex;align-items:center;gap:10px;}
+
+.sp-bar{flex:1;height:3px;background:var(--bg3);border-radius:2px;overflow:hidden;}
+
+.sp-fill{height:100%;background:var(--green);border-radius:2px;transition:width .5s cubic-bezier(.25,.46,.45,.94);}
+
+.sp-label{font-size:11px;color:var(--text3);font-family:'DM Mono',monospace;white-space:nowrap;}
+
+
+
+/* Card */
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px;margin-bottom:16px;box-shadow:var(--shadow);transition:box-shadow .2s;}
+
+.card:hover{box-shadow:var(--shadow-md);}
+
+.card-label{font-size:11px;font-weight:700;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:6px;}
+
+.card-label-badge{padding:2px 8px;border-radius:8px;background:var(--green-light);color:var(--green);font-size:10px;letter-spacing:0.05em;font-weight:600;}
+
+
+
+/* Helper tip */
+
+.tip-box{background:var(--blue-light);border:1px solid rgba(37,99,168,0.15);border-radius:var(--r-sm);padding:10px 14px;font-size:12px;color:var(--blue);line-height:1.6;margin-top:12px;display:flex;align-items:flex-start;gap:8px;}
+
+.tip-icon{flex-shrink:0;font-size:14px;margin-top:1px;}
+
+
+
+/* Slider */
+
+.big-val{font-family:'DM Mono',monospace;font-size:38px;font-weight:500;color:var(--text);margin-bottom:14px;letter-spacing:-0.02em;}
+
+.big-val span{font-size:16px;color:var(--text2);font-family:'Noto Sans TC',sans-serif;font-weight:400;}
+
+input[type=range]{width:100%;-webkit-appearance:none;height:5px;border-radius:3px;background:var(--bg3);outline:none;cursor:pointer;margin:4px 0;}
+
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--green);border:3px solid #fff;box-shadow:0 2px 8px rgba(46,125,82,0.35);cursor:pointer;transition:transform .15s;}
+
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.2);}
+
+.slider-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-top:5px;font-family:'DM Mono',monospace;}
+
+
+
+/* Budget badge */
+
+.budget-badge{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:500;background:var(--green-light);color:var(--green);transition:all .3s;}
+
+.budget-badge .bb-icon{font-size:14px;}
+
+
+
+/* Day select */
+
+.day-chips{display:flex;gap:8px;flex-wrap:wrap;}
+
+.day-chip{padding:9px 18px;border-radius:var(--r-sm);border:1.5px solid var(--border2);background:var(--surface);font-size:14px;font-weight:500;cursor:pointer;transition:all .15s;font-family:'Noto Sans TC',sans-serif;color:var(--text2);}
+
+.day-chip:hover{border-color:var(--green);color:var(--green);background:var(--green-light);}
+
+.day-chip.active{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 2px 10px rgba(46,125,82,0.3);}
+
+
+
+/* Select */
+
+.select-wrap{position:relative;}
+
+select{width:100%;padding:11px 40px 11px 14px;border-radius:var(--r-sm);border:1.5px solid var(--border2);background:var(--surface);font-size:14px;font-family:'Noto Sans TC',sans-serif;color:var(--text);outline:none;cursor:pointer;appearance:none;transition:border-color .15s;}
+
+select:focus{border-color:var(--green);}
+
+.select-arrow{position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--text3);}
+
+
+
+/* Tag chips */
+
+.tag-grid{display:flex;flex-wrap:wrap;gap:9px;}
+
+.tag-chip{padding:9px 15px;border-radius:20px;border:1.5px solid var(--border2);font-size:13px;cursor:pointer;transition:all .15s;background:var(--surface);color:var(--text2);}
+
+.tag-chip:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-light);}
+
+.tag-chip.active{background:var(--blue-light);border-color:var(--blue);color:var(--blue);font-weight:500;}
+
+
+
+/* Checkbox */
+
+.check-list{display:flex;flex-direction:column;gap:8px;}
+
+.check-item{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:var(--r-sm);border:1.5px solid var(--border);cursor:pointer;transition:all .15s;}
+
+.check-item:hover{border-color:var(--border2);background:var(--bg2);}
+
+.check-item.active{border-color:var(--green);background:var(--green-light);}
+
+.check-box{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s;font-size:11px;color:#fff;}
+
+.check-item.active .check-box{background:var(--green);border-color:var(--green);}
+
+.check-label{font-size:13px;color:var(--text2);}
+
+.check-item.active .check-label{color:var(--text);}
+
+
+
+/* Hotel cards */
+
+.hotel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+
+@media(max-width:500px){.hotel-grid{grid-template-columns:1fr 1fr;}}
+
+.hotel-card{border:1.5px solid var(--border2);border-radius:var(--r);padding:16px 12px;cursor:pointer;transition:all .2s;text-align:center;}
+
+.hotel-card:hover{border-color:var(--orange);transform:translateY(-2px);box-shadow:var(--shadow);}
+
+.hotel-card.active{border-color:var(--orange);background:var(--orange-light);}
+
+.hotel-icon{font-size:26px;margin-bottom:8px;}
+
+.hotel-name{font-size:13px;font-weight:600;color:var(--text);}
+
+.hotel-desc{font-size:11px;color:var(--text3);margin-top:3px;line-height:1.4;}
+
+.hotel-price{font-family:'DM Mono',monospace;font-size:12px;color:var(--orange);margin-top:5px;font-weight:500;}
+
+
+
+/* Route cards */
+
+.route-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+
+.route-card{border:1.5px solid var(--border2);border-radius:var(--r);padding:20px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;}
+
+.route-card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:var(--shadow-md);}
+
+.route-card.active{border-color:var(--blue);background:var(--blue-light);}
+
+.route-dir{font-size:24px;margin-bottom:8px;}
+
+.route-name{font-size:16px;font-weight:700;color:var(--text);}
+
+.route-desc{font-size:12px;color:var(--text2);margin-top:5px;line-height:1.55;}
+
+.route-badge{display:inline-block;margin-top:10px;padding:3px 10px;border-radius:10px;font-size:11px;background:var(--bg2);color:var(--text3);}
+
+.route-card.active .route-badge{background:rgba(37,99,168,0.12);color:var(--blue);}
+
+.route-rec{position:absolute;top:10px;right:10px;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:600;background:var(--green);color:#fff;letter-spacing:0.04em;}
+
+
+
+/* Map preview */
+
+.map-prev-wrap{background:var(--bg2);border-radius:var(--r);padding:16px;margin-top:14px;display:flex;gap:18px;align-items:flex-start;}
+
+.stops-prev-title{font-size:11px;font-weight:700;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;}
+
+.stop-prev-row{display:flex;align-items:center;gap:9px;padding:5px 0;border-bottom:1px solid var(--border);}
+
+.stop-prev-row:last-child{border-bottom:none;}
+
+.stop-dot-sm{width:7px;height:7px;border-radius:50%;background:var(--green);flex-shrink:0;}
+
+.stop-prev-city{font-size:13px;color:var(--text);font-weight:500;}
+
+.stop-prev-km{font-size:11px;color:var(--text3);margin-left:auto;font-family:'DM Mono',monospace;}
+
+
+
+/* ── STEP 5: PLANNER ── */
+
+/* 修正地圖被截斷：#step5 需明確設高度，body 停止滾動 */
+
+body.plan-active{overflow:hidden;}
+
+#step5.active{display:flex;flex-direction:column;height:calc(100vh - 64px);}
+
+.planner-wrap{display:flex;flex:1;min-height:0;overflow:hidden;background:var(--bg);}
+
+
+
+/* Left panel */
+
+.left-panel{width:380px;flex-shrink:0;display:flex;flex-direction:column;border-right:1px solid var(--border);background:var(--surface);overflow:hidden;}
+
+.lp-header{padding:14px 16px 12px;border-bottom:1px solid var(--border);flex-shrink:0;}
+
+.lp-title{font-size:11px;font-weight:700;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;}
+
+.lp-cost-row{display:flex;justify-content:space-between;align-items:center;margin-top:6px;}
+
+.lp-total{font-family:'DM Mono',monospace;font-size:14px;font-weight:500;color:var(--text);}
+
+.lp-budget{font-size:12px;color:var(--text3);}
+
+.budget-bar-track{height:4px;background:var(--bg3);border-radius:2px;overflow:hidden;margin-top:8px;}
+
+.budget-bar-fill{height:100%;border-radius:2px;transition:width .4s,background .4s;}
+
+
+
+/* Onboarding hint */
+
+.lp-hint{padding:16px;background:var(--green-light);border-bottom:1px solid var(--green-mid);display:flex;gap:10px;align-items:flex-start;}
+
+.lp-hint-ico{font-size:18px;flex-shrink:0;}
+
+.lp-hint-txt{font-size:12px;color:var(--green);line-height:1.6;}
+
+.lp-hint-close{margin-left:auto;cursor:pointer;color:var(--green);font-size:16px;flex-shrink:0;padding:2px;}
+
+
+
+.stops-scroll{flex:1;overflow-y:auto;padding:6px 0 20px;}
+
+.stops-scroll::-webkit-scrollbar{width:3px;}
+
+.stops-scroll::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:2px;}
+
+
+
+/* Stop row */
+
+.stop-item{margin:0 8px 2px;}
+
+.stop-hdr{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--r-sm);cursor:pointer;transition:background .15s;border:1.5px solid transparent;position:relative;}
+
+.stop-hdr:hover{background:var(--bg2);}
+
+.stop-item.is-active .stop-hdr{background:var(--bg2);border-color:var(--border2);}
+
+.stop-item.is-done .stop-hdr{border-color:rgba(46,125,82,0.25);}
+
+.sn{width:26px;height:26px;border-radius:50%;background:var(--bg3);border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:11px;font-family:'DM Mono',monospace;color:var(--text3);flex-shrink:0;transition:all .2s;}
+
+.stop-item.is-active .sn{background:var(--blue-light);border-color:var(--blue);color:var(--blue);}
+
+.stop-item.is-done .sn{background:var(--green);border-color:var(--green);color:#fff;}
+
+.si{flex:1;min-width:0;}
+
+.si-name{font-size:13px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+.si-meta{font-size:11px;color:var(--text3);margin-top:1px;font-family:'DM Mono',monospace;}
+
+.si-chips{display:flex;gap:4px;}
+
+.sc{padding:2px 7px;border-radius:7px;font-size:10px;font-weight:500;border:1px solid var(--border2);color:var(--text3);background:var(--bg2);}
+
+.sc.ok{background:var(--green-light);border-color:var(--green-mid);color:var(--green);}
+
+.sc.req{background:var(--orange-light);border-color:rgba(196,96,26,0.25);color:var(--orange);}
+
+
+
+/* "點我選擇" indicator for un-started stops */
+
+.stop-nudge{position:absolute;right:8px;font-size:10px;color:var(--text3);background:var(--bg3);padding:2px 7px;border-radius:8px;white-space:nowrap;}
+
+
+
+/* Expanded card */
+
+.stop-card{margin:3px 8px 10px;border-radius:var(--r);border:1.5px solid var(--border2);overflow:hidden;animation:cardIn .2s ease;background:var(--surface);}
+
+@keyframes cardIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+
+.card-tabs{display:flex;border-bottom:1px solid var(--border);}
+
+.ctab{flex:1;padding:10px 6px;text-align:center;font-size:12px;font-weight:500;color:var(--text3);cursor:pointer;transition:all .15s;border-bottom:2px solid transparent;position:relative;}
+
+.ctab:hover{color:var(--text2);background:var(--bg2);}
+
+.ctab.on{color:var(--blue);border-bottom-color:var(--blue);background:var(--blue-light);}
+
+.ctab .badge{position:absolute;top:5px;right:6px;width:14px;height:14px;border-radius:50%;background:var(--orange);color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;font-weight:700;}
+
+.card-body{padding:10px;max-height:300px;overflow-y:auto;scroll-behavior:smooth;}
+
+.card-body::-webkit-scrollbar{width:3px;}
+
+.card-body::-webkit-scrollbar-thumb{background:var(--bg3);}
+
+
+
+/* Empty state */
+
+.empty-state{text-align:center;padding:24px 16px;color:var(--text3);}
+
+.empty-state-ico{font-size:28px;margin-bottom:8px;}
+
+.empty-state-txt{font-size:12px;line-height:1.6;}
+
+.loading-state{text-align:center;padding:20px;color:var(--text3);font-size:13px;}
+
+.loading-dots{display:inline-flex;gap:4px;margin-top:6px;}
+
+.loading-dots span{width:6px;height:6px;border-radius:50%;background:var(--green);animation:ldot .8s infinite;}
+
+.loading-dots span:nth-child(2){animation-delay:.15s;}
+
+.loading-dots span:nth-child(3){animation-delay:.3s;}
+
+@keyframes ldot{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}
+
+
+
+/* Filter pills */
+
+.fpills{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;}
+
+.fpill{padding:4px 11px;border-radius:12px;font-size:11px;border:1px solid var(--border2);background:var(--surface);color:var(--text3);cursor:pointer;transition:all .15s;}
+
+.fpill:hover{border-color:var(--blue);color:var(--blue);}
+
+.fpill.on{background:var(--blue-light);border-color:var(--blue);color:var(--blue);}
+
+
+
+/* ── Venue item（兩段式：預覽 → 選擇）── */
+
+.venue{display:flex;align-items:flex-start;gap:9px;padding:10px;border-radius:var(--r-sm);border:1.5px solid transparent;cursor:pointer;transition:all .15s;margin-bottom:5px;position:relative;}
+
+.venue:hover{background:var(--bg2);border-color:var(--border);}
+
+.venue.previewing{background:var(--blue-light);border-color:var(--blue);}
+
+.venue.picked{background:var(--green-light);border-color:var(--green-mid);}
+
+.v-icon{width:32px;height:32px;border-radius:9px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;margin-top:1px;}
+
+.venue.previewing .v-icon{background:var(--blue-light);}
+
+.venue.picked .v-icon{background:var(--green-light);}
+
+.v-info{flex:1;min-width:0;}
+
+.v-name{font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+.v-tags{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:3px;}
+
+.v-star{color:var(--yellow);font-size:11px;}
+
+.v-cuisine{background:var(--bg2);padding:1px 6px;border-radius:5px;font-size:10px;color:var(--text2);}
+
+.v-osm-badge{font-size:10px;color:var(--blue);background:var(--blue-light);padding:1px 6px;border-radius:5px;font-weight:500;}
+
+.v-demo-badge{font-size:10px;color:var(--text3);background:var(--bg3);padding:1px 6px;border-radius:5px;}
+
+.v-addr{font-size:10px;color:var(--text3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+.v-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0;}
+
+.v-price{font-family:'DM Mono',monospace;font-size:12px;color:var(--text);font-weight:500;}
+
+/* 操作按鈕組 */
+
+.v-actions{display:flex;gap:5px;}
+
+.v-btn-map{width:28px;height:28px;border-radius:7px;border:1px solid var(--border2);background:var(--surface);color:var(--blue);font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0;}
+
+.v-btn-map:hover{background:var(--blue-light);border-color:var(--blue);}
+
+.v-btn-pick{padding:4px 10px;border-radius:7px;font-size:11px;cursor:pointer;border:1.5px solid var(--border2);background:transparent;color:var(--text2);font-family:'Noto Sans TC',sans-serif;transition:all .15s;white-space:nowrap;font-weight:500;}
+
+.v-btn-pick:hover{border-color:var(--green);color:var(--green);background:var(--green-light);}
+
+.venue.picked .v-btn-pick{background:var(--green);border-color:var(--green);color:#fff;}
+
+/* Leaflet popup 選擇按鈕 */
+
+.lf-popup-pick{margin-top:8px;padding:6px 14px;border-radius:7px;background:var(--green);color:#fff;border:none;font-size:12px;cursor:pointer;font-family:'Noto Sans TC',sans-serif;width:100%;font-weight:500;transition:background .15s;}
+
+.lf-popup-pick:hover{background:var(--green2);}
+
+.lf-popup-price{font-family:'DM Mono',monospace;color:var(--green);font-weight:500;}
+
+
+
+/* Done panel */
+
+.stop-done-panel{padding:10px;background:var(--green-light);border-radius:var(--r-sm);display:flex;align-items:center;gap:10px;}
+
+.sdp-ico{font-size:18px;}
+
+.sdp-txt{font-size:12px;color:var(--green);line-height:1.5;}
+
+.sdp-edit{font-size:11px;color:var(--green);text-decoration:underline;cursor:pointer;margin-top:2px;}
+
+
+
+/* Map area */
+
+.map-area{flex:1;position:relative;overflow:hidden;background:#E8EEE9;}
+
+
+
+/* Leaflet overrides */
+
+.leaflet-container{height:100%;width:100%;font-family:'Noto Sans TC',sans-serif;}
+
+.leaflet-popup-content-wrapper{border-radius:10px;box-shadow:var(--shadow-md);}
+
+.leaflet-popup-content{font-size:13px;line-height:1.5;margin:10px 14px;}
+
+.lf-popup-title{font-weight:600;margin-bottom:4px;font-size:14px;}
+
+.lf-popup-meta{color:var(--text2);font-size:12px;}
+
+/* .lf-popup-pick 已移至 Venue item 區塊統一定義 */
+
+
+
+/* Map overlay */
+
+.map-top-bar{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,0.95);border:1px solid var(--border2);border-radius:20px;padding:7px 16px;font-size:12px;color:var(--text2);display:flex;align-items:center;gap:8px;box-shadow:var(--shadow);z-index:400;white-space:nowrap;transition:all .3s;}
+
+.map-pulse{width:8px;height:8px;border-radius:50%;background:var(--blue);animation:mapPulse 1.5s infinite;}
+
+@keyframes mapPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+
+
+
+.map-legend{position:absolute;top:12px;right:12px;background:rgba(255,255,255,0.95);border:1px solid var(--border);border-radius:var(--r-sm);padding:10px 14px;font-size:11px;box-shadow:var(--shadow);z-index:400;}
+
+.leg-row{display:flex;align-items:center;gap:7px;margin-bottom:5px;color:var(--text2);}
+
+.leg-row:last-child{margin-bottom:0;}
+
+.leg-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+
+
+
+/* Cost strip */
+
+.cost-strip{
+
+  position:absolute;bottom:0;left:0;right:0;padding:20px 16px;
+
+  background:linear-gradient(to top, rgba(232, 238, 233, 0.95) 20%, transparent);
+
+  display:flex;gap:12px;align-items:center;pointer-events:none;z-index:400;
+
+}
+
+.ccard{
+
+  background:rgba(255,255,255,0.85);backdrop-filter:blur(8px);
+
+  -webkit-backdrop-filter:blur(8px);
+
+  border:1.5px solid #fff;border-radius:16px;padding:8px 14px;
+
+  pointer-events:all;box-shadow:var(--shadow-md);transition:all .2s;
+
+}
+
+.ccard:hover{transform:translateY(-1px);}
+
+.cc-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;}
+
+.cc-val{font-family:'DM Mono',monospace;font-size:14px;font-weight:500;color:var(--text);margin-top:2px;}
+
+.cc-val.g{color:var(--green);}
+
+.cc-val.r{color:var(--red);}
+
+
+
+/* AI Tip bubble */
+
+.ai-bubble{position:absolute;bottom:72px;left:50%;transform:translateX(-50%);max-width:460px;width:calc(100% - 32px);background:#fff;border:1.5px solid var(--green);border-radius:14px;padding:12px 40px 12px 44px;font-size:13px;line-height:1.6;color:var(--text);box-shadow:0 4px 20px rgba(46,125,82,0.2);z-index:500;display:none;animation:aiIn .3s cubic-bezier(.34,1.56,.64,1);}
+
+@keyframes aiIn{from{opacity:0;transform:translateX(-50%) translateY(10px) scale(.96)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+
+.ai-ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;}
+
+.ai-close{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:18px;height:18px;display:flex;align-items:center;justify-content:center;color:var(--text3);cursor:pointer;font-size:18px;border-radius:4px;transition:color .15s;line-height:1;}
+
+.ai-close:hover{color:var(--red);}
+
+.ai-txt::after{content:'▋';animation:blink .7s infinite;color:var(--green);font-size:10px;vertical-align:middle;}
+
+.ai-txt.done::after{display:none;}
+
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+
+
+/* ── STEP 6 ── */
+
+.summary-wrap{max-width:880px;margin:0 auto;padding:40px 20px 80px;}
+
+.summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;}
+
+@media(max-width:600px){.summary-grid{grid-template-columns:1fr 1fr;}}
+
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);}
+
+.stat-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px;}
+
+.stat-val{font-family:'DM Mono',monospace;font-size:24px;font-weight:500;color:var(--text);}
+
+.stat-val.g{color:var(--green);}
+
+
+
+.itinerary-table{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);margin-bottom:22px;}
+
+.it-head{display:grid;grid-template-columns:55px 80px 1fr 1fr 1fr 90px;padding:10px 16px;background:var(--bg2);font-size:10px;font-weight:700;color:var(--text3);letter-spacing:.07em;text-transform:uppercase;border-bottom:1px solid var(--border);}
+
+.it-row{display:grid;grid-template-columns:55px 80px 1fr 1fr 1fr 90px;padding:11px 16px;border-bottom:1px solid var(--border);font-size:12px;align-items:center;transition:background .1s;}
+
+.it-row:last-child{border-bottom:none;}
+
+.it-row:hover{background:var(--bg2);}
+
+.it-day{font-family:'DM Mono',monospace;font-size:11px;color:var(--text3);}
+
+.it-city{font-weight:600;font-size:13px;}
+
+.it-hotel,.it-food{color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;}
+
+.it-gmaps a{font-size:11px;color:var(--blue);text-decoration:none;}
+
+.it-gmaps a:hover{text-decoration:underline;}
+
+.it-cost{font-family:'DM Mono',monospace;font-size:12px;color:var(--green);text-align:right;}
+
+
+
+.export-btns{display:flex;gap:12px;flex-wrap:wrap;}
+
+.export-btn{padding:12px 20px;border-radius:var(--r-sm);font-size:14px;font-weight:500;cursor:pointer;transition:all .2s;font-family:'Noto Sans TC',sans-serif;border:1.5px solid var(--border2);background:var(--surface);color:var(--text);display:flex;align-items:center;gap:8px;}
+
+.export-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);}
+
+.export-btn.primary{background:var(--green);border-color:var(--green);color:#fff;}
+
+.export-btn.primary:hover{background:var(--green2);}
+
+.export-btn .btn-ico{font-size:16px;}
+
+
+
+/* NEXT BTN */
+
+.next-wrap{margin-top:28px;display:flex;justify-content:flex-end;gap:12px;align-items:center;}
+
+.btn-next{padding:12px 28px;border-radius:var(--r-sm);background:var(--green);color:#fff;font-size:14px;font-weight:500;cursor:pointer;transition:all .2s;font-family:'Noto Sans TC',sans-serif;border:none;display:flex;align-items:center;gap:8px;}
+
+.btn-next:hover{background:var(--green2);transform:translateY(-1px);box-shadow:0 3px 12px rgba(46,125,82,0.3);}
+
+.btn-back{padding:11px 18px;border-radius:var(--r-sm);background:transparent;color:var(--text2);font-size:14px;cursor:pointer;transition:all .2s;font-family:'Noto Sans TC',sans-serif;border:1.5px solid var(--border2);}
+
+.btn-back:hover{background:var(--bg2);}
+
+
+
+/* Toast */
+
+.toast{position:fixed;bottom:24px;right:24px;background:var(--text);color:#fff;padding:11px 18px;border-radius:var(--r-sm);font-size:13px;z-index:9999;animation:toastIn .3s ease;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:8px;}
+
+@keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+
+
+/* Section divider */
+
+.section-sep{height:1px;background:var(--border);margin:20px 0;}
+
+
+
+/* ══ RWD ══ */
+
+
+
+/* ── 768px：平板 ── */
+
+@media(max-width:768px){
+
+  .route-cards{grid-template-columns:1fr;}
+
+  .hotel-grid{grid-template-columns:repeat(2,1fr);}
+
+
+
+  /* Step 5 planner */
+
+  #step5.active{height:calc(100vh - 64px);overflow:hidden;}
+
+  .planner-wrap{flex-direction:column;height:100%;}
+
+  .left-panel{width:100%;height:45%;min-height:280px;border-right:none;border-bottom:1px solid var(--border);}
+
+  .map-area{flex:1;height:55%;position:relative;}
+
+  .cost-strip{padding:12px;gap:8px;justify-content:center;}
+
+  .ccard{padding:6px 10px;border-radius:12px;}
+
+  .cc-val{font-size:12px;}
+
+  .ai-bubble{width:calc(100% - 24px);font-size:12px;bottom:85px;max-width:none;}
+
+
+
+  /* Step 6 itinerary → card style on mobile */
+
+  .it-head{display:none;}
+
+  .it-row{
+
+    display:block;padding:12px 14px;
+
+    border-bottom:1px solid var(--border);
+
+    position:relative;
+
+  }
+
+  .it-day{display:inline-block;margin-bottom:4px;font-size:10px;background:var(--bg2);padding:2px 7px;border-radius:8px;}
+
+  .it-city{font-size:14px;font-weight:700;margin-bottom:5px;}
+
+  .it-hotel,.it-food{display:flex;align-items:flex-start;gap:5px;font-size:12px;margin-bottom:3px;white-space:normal;}
+
+  .it-hotel::before{content:'🏨';flex-shrink:0;}
+
+  .it-food::before{content:'🍽';flex-shrink:0;}
+
+  .it-gmaps{margin-top:5px;}
+
+  .it-cost{position:absolute;top:12px;right:14px;font-size:13px;font-weight:600;}
+
+  .summary-grid{grid-template-columns:1fr 1fr;}
+
+  .export-btns{flex-direction:column;}
+
+  .export-btn{width:100%;justify-content:center;}
+
+}
+
+
+
+/* ── 480px：手機 ── */
+
+@media(max-width:480px){
+
+  .app-header{padding:0 12px;gap:8px;}
+
+  .logo em{display:none;}
+
+  .snav-item{padding:4px 8px;font-size:11px;gap:5px;}
+
+  .step-center{padding:24px 14px 80px;}
+
+  .step-title{font-size:22px;}
+
+  .left-panel{height:44vh;}
+
+  .stop-hdr{padding:8px 8px;}
+
+  .si-name{font-size:12px;}
+
+  .v-name{font-size:12px;}
+
+  .v-actions{gap:4px;}
+
+  .v-btn-pick{padding:3px 8px;font-size:10px;}
+
+  .card-body{max-height:220px;}
+
+  .lp-header{padding:10px 12px 8px;}
+
+  .itinerary-table{overflow-x:auto;}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+
+<div class="app-header">
+
+  <div class="logo">台灣騎跡 <em>環島規劃工具</em></div>
+
+  <nav class="step-nav" id="stepNav">
+
+    <div class="snav-item active" onclick="goStep(1)" id="sn1"><div class="snav-dot">1</div>基本設定</div>
+
+    <div class="snav-arrow"></div>
+
+    <div class="snav-item" onclick="goStep(2)" id="sn2"><div class="snav-dot">2</div>飲食偏好</div>
+
+    <div class="snav-arrow"></div>
+
+    <div class="snav-item" onclick="goStep(3)" id="sn3"><div class="snav-dot">3</div>住宿設定</div>
+
+    <div class="snav-arrow"></div>
+
+    <div class="snav-item" onclick="goStep(4)" id="sn4"><div class="snav-dot">4</div>路線確認</div>
+
+    <div class="snav-arrow"></div>
+
+    <div class="snav-item" onclick="goStep(5)" id="sn5"><div class="snav-dot">5</div>選擇店家</div>
+
+    <div class="snav-arrow"></div>
+
+    <div class="snav-item" onclick="goStep(6)" id="sn6"><div class="snav-dot">6</div>匯出行程</div>
+
+  </nav>
+
+  <button class="header-save" onclick="saveProgress()">💾 儲存進度</button>
+
+</div>
+
+
+
+<div class="steps-wrap">
+
+
+
+<!-- ══ STEP 1 ══ -->
+
+<div class="step active" id="step1">
+
+<div class="step-center">
+
+  <div class="step-hero">
+
+    <div class="step-title">開始規劃你的環島之旅 🚴</div>
+
+    <div class="step-sub">填寫基本資訊，系統會根據你的條件推薦最適合的行程與店家</div>
+
+    <div class="step-progress">
+
+      <div class="sp-bar"><div class="sp-fill" style="width:16.6%"></div></div>
+
+      <div class="sp-label">步驟 1 / 6</div>
+
+    </div>
+
+  </div>
+
+
+
+  <div class="card">
+
+    <div class="card-label">💰 旅行總預算 <span class="card-label-badge">必填</span></div>
+
+    <div class="big-val">$<span id="budgetNum">12,000</span> <span>新台幣</span></div>
+
+    <input type="range" min="3000" max="50000" step="500" value="12000" id="budgetSlider" oninput="updateBudget(this.value)">
+
+    <div class="slider-labels"><span>$3,000</span><span>$25,000</span><span>$50,000</span></div>
+
+    <div class="budget-badge" id="budgetBadge"><span class="bb-icon">🎒</span> 舒適騎行款（含住宿、餐飲、雜費）</div>
+
+  </div>
+
+
+
+  <div class="card">
+
+    <div class="card-label">📅 騎行天數 <span class="card-label-badge">必填</span></div>
+
+    <div class="day-chips">
+
+      <button class="day-chip" onclick="setDay(7,this)">7 天</button>
+
+      <button class="day-chip active" onclick="setDay(9,this)">9 天 <small style="font-size:10px;opacity:.7;">推薦</small></button>
+
+      <button class="day-chip" onclick="setDay(11,this)">11 天</button>
+
+      <button class="day-chip" onclick="setDay(14,this)">14 天</button>
+
+      <button class="day-chip" id="customDayBtn" onclick="setDay(0,this)">自訂天數</button>
+
+    </div>
+
+    <div id="customDayWrap" style="display:none;margin-top:12px;display:none;">
+
+      <input type="number" min="5" max="21" value="10" id="customDayInput" style="width:100px;padding:8px 12px;border-radius:8px;border:1.5px solid var(--border2);font-size:14px;font-family:'Noto Sans TC',sans-serif;outline:none;" oninput="state.days=parseInt(this.value)||10"> 天
+
+    </div>
+
+    <div class="tip-box" style="margin-top:12px;">
+
+      <div class="tip-icon">💡</div>
+
+      <div>9 天是最受歡迎的安排，每天約騎 100km，適合有基礎體力的騎士。若是首次環島建議選 11-14 天，比較輕鬆。</div>
+
+    </div>
+
+  </div>
+
+
+
+  <div class="card">
+
+    <div class="card-label">🚉 出發地點</div>
+
+    <div class="select-wrap">
+
+      <select id="stationSelect" onchange="state.station=this.value">
+
+        <option value="台北">台北車站（建議首選）</option>
+
+        <option value="板橋">板橋車站</option>
+
+        <option value="桃園">桃園車站</option>
+
+        <option value="台中">台中車站</option>
+
+        <option value="嘉義">嘉義車站</option>
+
+        <option value="台南">台南車站</option>
+
+        <option value="高雄">高雄左營站</option>
+
+        <option value="花蓮">花蓮車站</option>
+
+      </select>
+
+      <div class="select-arrow">▾</div>
+
+    </div>
+
+    <div style="margin-top:12px;display:flex;align-items:center;gap:12px;">
+
+      <label style="font-size:13px;color:var(--text2);white-space:nowrap;">📆 出發日期</label>
+
+      <input type="date" id="startDate" style="flex:1;padding:9px 12px;border-radius:8px;border:1.5px solid var(--border2);font-size:13px;font-family:'Noto Sans TC',sans-serif;outline:none;" value="2025-05-01">
+
+    </div>
+
+  </div>
+
+
+
+  <div class="next-wrap"><button class="btn-next" onclick="nextStep(2)">下一步：飲食偏好 →</button></div>
+
+</div>
+
+</div>
+
+
+
+<!-- ══ STEP 2 ══ -->
+
+<div class="step" id="step2">
+
+<div class="step-center">
+
+  <div class="step-hero">
+
+    <div class="step-title">你喜歡吃什麼？🍱</div>
+
+    <div class="step-sub">選擇飲食偏好，系統在步驟 5 會優先顯示符合你口味的餐廳</div>
+
+    <div class="step-progress">
+
+      <div class="sp-bar"><div class="sp-fill" style="width:33.3%"></div></div>
+
+      <div class="sp-label">步驟 2 / 6</div>
+
+    </div>
+
+  </div>
+
+
+
+  <div class="card">
+
+    <div class="card-label">🍽 料理偏好 <small style="font-size:10px;font-weight:400;color:var(--text3);letter-spacing:0;text-transform:none;">（可多選）</small></div>
+
+    <div class="tag-grid">
+
+      <div class="tag-chip active" onclick="toggleTag(this)">🥟 台式小吃</div>
+
+      <div class="tag-chip" onclick="toggleTag(this)">🦐 海鮮料理</div>
+
+      <div class="tag-chip" onclick="toggleTag(this)">🌿 素食友善</div>
+
+      <div class="tag-chip" onclick="toggleTag(this)">🍱 日式料理</div>
+
+      <div class="tag-chip active" onclick="toggleTag(this)">☕ 早午餐咖啡</div>
+
+      <div class="tag-chip" onclick="toggleTag(this)">🌙 夜市小食</div>
+
+      <div class="tag-chip active" onclick="toggleTag(this)">🏪 便利商店補給</div>
+
+    </div>
+
+  </div>
+
+
+
+  <div class="card">
+
+    <div class="card-label">💵 每日餐費預算</div>
+
+    <div class="big-val">$<span id="foodBudgetNum">500</span> <span>/ 天</span></div>
+
+    <input type="range" min="200" max="1500" step="50" value="500" oninput="updateFoodBudget(this.value)">
+
+    <div class="slider-labels"><span>$200 省吃儉用</span><span>$1,500 大吃大喝</span></div>
+
+    <div style="margin-top:12px;padding:10px 14px;background:var(--bg2);border-radius:var(--r-sm);font-size:12px;color:var(--text2);">
+
+      <span id="dayCount">9</span> 天 × $<span id="foodBudgetNum2">500</span> ≈ 餐費總額 <strong style="color:var(--text);font-family:'DM Mono',monospace;" id="foodTotal">$4,500</strong>
+
+    </div>
+
+  </div>
+
+
+
+  <div class="card">
+
+    <div class="card-label">⚠️ 特殊需求</div>
+
+    <div class="check-list">
+
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label">需要素食選項</div></div>
+
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label">對海鮮過敏</div></div>
+
+      <div class="check-item active" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">偏好有插座可充電的餐廳</div></div>
+
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label">需要停車場（腳踏車）</div></div>
+
+    </div>
+
+  </div>
+
+
+
+  <div class="next-wrap">
+
+    <button class="btn-back" onclick="goStep(1)">← 返回</button>
+
+    <button class="btn-next" onclick="nextStep(3)">下一步：住宿設定 →</button>
+
+  </div>
+
+</div>
+
+</div>
+
+
+
+<!-- ══ STEP 3 ══ -->
+
+<div class="step" id="step3">
+
+<div class="step-center">
+
+  <div class="step-hero">
+
+    <div class="step-title">選擇住宿類型 🏠</div>
+
+    <div class="step-sub">住宿費用佔整體預算最大宗，選擇適合自己的風格</div>
+
+    <div class="step-progress">
+
+      <div class="sp-bar"><div class="sp-fill" style="width:50%"></div></div>
+
+      <div class="sp-label">步驟 3 / 6</div>
+
+    </div>
+
+  </div>
+
+
+
+  <div class="card">
+
+    <div class="card-label">🏨 住宿類型</div>
+
+    <div class="hotel-grid">
+
+      <div class="hotel-card" onclick="selectHotel(this,'camping')">
+
+        <div class="hotel-icon">🏕</div>
+
+        <div class="hotel-name">露營地</div>
+
+        <div class="hotel-desc">最省錢，貼近自然</div>
+
+        <div class="hotel-price">$300 起</div>
+
+      </div>
+
+      <div class="hotel-card" onclick="selectHotel(this,'hostel')">
+
+        <div class="hotel-icon">🛏</div>
+
+        <div class="hotel-name">背包旅館</div>
+
+        <div class="hotel-desc">認識同行旅客</div>
+
+        <div class="hotel-price">$500 起</div>
+
+      </div>
+
+      <div class="hotel-card active" onclick="selectHotel(this,'bnb')">
+
+        <div class="hotel-icon">🏠</div>
+
+        <div class="hotel-name">民宿</div>
+
+        <div class="hotel-desc">台灣特色，最推薦</div>
+
+        <div class="hotel-price">$800 起</div>
+
+      </div>
+
+      <div class="hotel-card" onclick="selectHotel(this,'business')">
+
+        <div class="hotel-icon">🏨</div>
+
+        <div class="hotel-name">商務飯店</div>
+
+        <div class="hotel-desc">舒適穩定有保障</div>
+
+        <div class="hotel-price">$1,500 起</div>
+
+      </div>
+
+      <div class="hotel-card" onclick="selectHotel(this,'boutique')">
+
+        <div class="hotel-icon">⭐</div>
+
+        <div class="hotel-name">精品飯店</div>
+
+        <div class="hotel-desc">享受犒賞自己</div>
+
+        <div class="hotel-price">$3,000 起</div>
+
+      </div>
+
+    </div>
+
+    <div class="tip-box" style="margin-top:14px;">
+
+      <div class="tip-icon">💡</div>
+
+      <div>環台民宿多支援自行車存放、洗衣機服務，是最受騎士歡迎的選擇。建議提早訂房，旺季（4-5月）容易客滿。</div>
+
+    </div>
+
+  </div>
+
+
+
+  <div class="card">
+
+    <div class="card-label">💵 每晚住宿預算上限</div>
+
+    <div class="big-val">$<span id="hotelBudgetNum">1,200</span> <span>/ 晚</span></div>
+
+    <input type="range" min="300" max="8000" step="100" value="1200" id="hotelBudgetSlider" oninput="updateHotelBudget(this.value)">
+
+    <div class="slider-labels"><span>$300</span><span>$4,000</span><span>$8,000</span></div>
+
+    <div id="hotelBudgetWarn" style="display:none;" class="tip-box" style="margin-top:10px;background:var(--orange-light);border-color:rgba(196,96,26,0.2);">
+
+      <div class="tip-icon">⚠️</div>
+
+      <div style="color:var(--orange);">住宿預算 × 天數 已超過總預算的 60%，建議調整</div>
+
+    </div>
+
+  </div>
+
+
+
+  <div class="card">
+
+    <div class="card-label">✅ 住宿附加需求</div>
+
+    <div class="check-list">
+
+      <div class="check-item active" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">🚲 有自行車停放空間（必要）</div></div>
+
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label">🍳 提供早餐</div></div>
+
+      <div class="check-item active" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">👕 有洗衣機可洗車衣</div></div>
+
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-label">🛁 有浴缸泡澡放鬆</div></div>
+
+    </div>
+
+  </div>
+
+
+
+  <div class="next-wrap">
+
+    <button class="btn-back" onclick="goStep(2)">← 返回</button>
+
+    <button class="btn-next" onclick="nextStep(4)">下一步：路線確認 →</button>
+
+  </div>
+
+</div>
+
+</div>
+
+
+
+<!-- ══ STEP 4 ══ -->
+
+<div class="step" id="step4">
+
+<div class="step-center">
+
+  <div class="step-hero">
+
+    <div class="step-title">確認騎行路線 🗺</div>
+
+    <div class="step-sub">選定方向與城市，這將決定系統在地圖上搜尋的範圍</div>
+
+    <div class="step-progress">
+
+      <div class="sp-bar"><div class="sp-fill" style="width:66.6%"></div></div>
+
+      <div class="sp-label">步驟 4 / 6</div>
+
+    </div>
+
+  </div>
+
+
+
+  <div class="card">
+
+    <div class="card-label">🧭 騎行方向</div>
+
+    <div class="route-cards">
+
+      <div class="route-card active" id="cwCard" onclick="selectRoute('cw')">
+
+        <div class="route-rec">推薦</div>
+
+        <div class="route-dir">➡️</div>
+
+        <div class="route-name">順時針</div>
+
+        <div class="route-desc">北 → 東 → 南 → 西，多數騎士選擇，東部海岸風光優美，順風段較多</div>
+
+        <div class="route-badge">初次環島首選</div>
+
+      </div>
+
+      <div class="route-card" id="ccwCard" onclick="selectRoute('ccw')">
+
+        <div class="route-dir">⬅️</div>
+
+        <div class="route-name">逆時針</div>
+
+        <div class="route-desc">北 → 西 → 南 → 東，西部城市密集補給方便，適合有經驗騎士</div>
+
+        <div class="route-badge">進階挑戰</div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <div class="card">
+
+    <div class="card-label">🛣 路線類型</div>
+
+    <div class="day-chips">
+
+      <button class="day-chip active" onclick="setRouteType('coast',this)">🌊 濱海路線（台 1/台 9）</button>
+
+      <button class="day-chip" onclick="setRouteType('highway',this)">🛣 省道路線（台 1/台 3）</button>
+
+      <button class="day-chip" onclick="setRouteType('mountain',this)">⛰ 山線挑戰（中橫）</button>
+
+    </div>
+
+    <div class="tip-box" style="margin-top:12px;">
+
+      <div class="tip-icon">💡</div>
+
+      <div>濱海路線視野開闊，是絕大多數環台騎士的選擇。地形起伏較小，適合所有體力程度。</div>
+
+    </div>
+
+  </div>
+
+
+
+  <div class="map-prev-wrap">
+
+    <svg width="130" height="190" viewBox="0 0 130 190" style="flex-shrink:0;">
+
+      <path d="M65,6 L83,17 L100,34 L110,56 L112,80 L108,102 L98,122 L83,142 L71,158 L58,164 L46,158 L35,145 L25,128 L18,108 L17,86 L21,64 L31,46 L44,30 L57,15 Z" fill="#D5EDD9" stroke="#A8D8BC" stroke-width="1.5"/>
+
+      <!-- City dots -->
+
+      <circle cx="56" cy="24" r="5.5" fill="#2563A8" opacity=".85"/>
+
+      <text x="64" y="28" font-size="8.5" fill="#2E6B48" font-family="sans-serif" font-weight="500">台北</text>
+
+      <circle cx="83" cy="47" r="3.5" fill="#2E7D52"/>
+
+      <text x="88" y="50" font-size="7.5" fill="#3a6b4a" font-family="sans-serif">宜蘭</text>
+
+      <circle cx="92" cy="76" r="3.5" fill="#2E7D52"/>
+
+      <text x="97" y="79" font-size="7.5" fill="#3a6b4a" font-family="sans-serif">花蓮</text>
+
+      <circle cx="84" cy="106" r="3.5" fill="#2E7D52"/>
+
+      <text x="89" y="109" font-size="7.5" fill="#3a6b4a" font-family="sans-serif">台東</text>
+
+      <circle cx="52" cy="152" r="3.5" fill="#2E7D52"/>
+
+      <text x="33" y="155" font-size="7.5" fill="#3a6b4a" font-family="sans-serif">屏東</text>
+
+      <circle cx="33" cy="132" r="3.5" fill="#2E7D52"/>
+
+      <text x="13" y="135" font-size="7.5" fill="#3a6b4a" font-family="sans-serif">高雄</text>
+
+      <circle cx="27" cy="112" r="3.5" fill="#2E7D52"/>
+
+      <text x="7" y="115" font-size="7.5" fill="#3a6b4a" font-family="sans-serif">台南</text>
+
+      <circle cx="24" cy="92" r="3.5" fill="#2E7D52"/>
+
+      <text x="4" y="95" font-size="7.5" fill="#3a6b4a" font-family="sans-serif">嘉義</text>
+
+      <circle cx="26" cy="72" r="3.5" fill="#2E7D52"/>
+
+      <text x="6" y="75" font-size="7.5" fill="#3a6b4a" font-family="sans-serif">台中</text>
+
+      <circle cx="36" cy="52" r="3.5" fill="#2E7D52"/>
+
+      <text x="16" y="55" font-size="7.5" fill="#3a6b4a" font-family="sans-serif">新竹</text>
+
+      <path d="M56,24 Q83,35 83,47 Q92,61 92,76 Q89,91 84,106 Q70,129 52,152 Q42,143 33,132 Q27,122 27,112 Q25,102 24,92 Q25,82 26,72 Q31,62 36,52 Q46,38 56,24" fill="none" stroke="#2E7D52" stroke-width="2" stroke-dasharray="5,3" opacity=".65" id="routeLineSvg"/>
+
+    </svg>
+
+    <div style="flex:1;">
+
+      <div class="stops-prev-title">停靠城市順序（順時針）</div>
+
+      <div id="stopsPreviewList"></div>
+
+    </div>
+
+  </div>
+
+
+
+  <div class="next-wrap">
+
+    <button class="btn-back" onclick="goStep(3)">← 返回</button>
+
+    <button class="btn-next" onclick="nextStep(5)">🚀 開始選擇店家</button>
+
+  </div>
+
+</div>
+
+</div>
+
+
+
+<!-- ══ STEP 5 ══ -->
+
+<div class="step" id="step5">
+
+  <div class="planner-wrap">
+
+    <!-- Left panel -->
+
+    <div class="left-panel">
+
+      <div class="lp-header">
+
+        <div class="lp-title">行程規劃進度</div>
+
+        <div class="lp-cost-row">
+
+          <div class="lp-total" id="lpTotal">$0 已使用</div>
+
+          <div class="lp-budget" id="lpBudget">預算 $12,000</div>
+
+        </div>
+
+        <div class="budget-bar-track"><div class="budget-bar-fill" id="budgetFill" style="width:0%;background:var(--green);"></div></div>
+
+      </div>
+
+      <div class="lp-hint" id="lpHint">
+
+        <div class="lp-hint-ico">👆</div>
+
+        <div class="lp-hint-txt">點選左側城市展開選項，選擇住宿與餐廳。<br>也可直接點選地圖上的標記快速選擇！</div>
+
+        <div class="lp-hint-close" onclick="this.parentElement.style.display='none'">×</div>
+
+      </div>
+
+      <div class="stops-scroll" id="stopsList"></div>
+
+    </div>
+
+    <!-- Map -->
+
+    <div class="map-area" id="mapArea">
+
+      <div id="leafletMap" style="height:100%;width:100%;"></div>
+
+      <div class="map-top-bar" id="mapTopBar" style="display:none;">
+
+        <div class="map-pulse"></div><span id="mapTopTxt">聚焦：花蓮市</span>
+
+      </div>
+
+      <div class="map-legend">
+
+        <div style="font-size:10px;font-weight:700;color:var(--text3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:7px;">圖例</div>
+
+        <div class="leg-row"><div class="leg-dot" style="background:var(--green)"></div>行程站點</div>
+
+        <div class="leg-row"><div class="leg-dot" style="background:var(--blue)"></div>住宿候選</div>
+
+        <div class="leg-row"><div class="leg-dot" style="background:var(--orange)"></div>餐廳候選</div>
+
+        <div class="leg-row"><div class="leg-dot" style="background:#7C3AED"></div>便利商店</div>
+
+      </div>
+
+      <div class="cost-strip">
+
+        <div class="ccard"><div class="cc-label">已完成</div><div class="cc-val" id="doneCount">0/9</div></div>
+
+        <div class="ccard"><div class="cc-label">住宿</div><div class="cc-val g" id="hotelSum">$0</div></div>
+
+        <div class="ccard"><div class="cc-label">餐飲</div><div class="cc-val g" id="foodSum">$0</div></div>
+
+        <div class="ccard" style="margin-left:auto;"><div class="cc-label">剩餘預算</div><div class="cc-val" id="budgetLeft">$12,000</div></div>
+
+        <div class="ccard"><button style="padding:7px 14px;background:var(--green);color:#fff;border:none;border-radius:var(--r-sm);font-size:12px;cursor:pointer;font-family:'Noto Sans TC',sans-serif;" onclick="nextStep(6)">確認行程 →</button></div>
+
+      </div>
+
+      <div class="ai-bubble" id="aiBubble">
+
+        <div class="ai-ico">✦</div>
+
+        <span id="aiTxt" class="ai-txt done"></span>
+
+        <div class="ai-close" onclick="closeAI()">×</div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+<!-- ══ STEP 6 ══ -->
+
+<div class="step" id="step6">
+
+<div class="summary-wrap">
+
+  <div class="step-hero">
+
+    <div class="step-title">行程總覽與匯出 ✅</div>
+
+    <div class="step-sub">確認你的完整 9 天環台行程，並匯出到 Google 地圖導航</div>
+
+    <div class="step-progress">
+
+      <div class="sp-bar"><div class="sp-fill" style="width:100%"></div></div>
+
+      <div class="sp-label">步驟 6 / 6 — 完成！</div>
+
+    </div>
+
+  </div>
+
+
+
+  <div class="summary-grid">
+
+    <div class="stat-card"><div class="stat-label">總天數</div><div class="stat-val" id="s6-days">9 天</div></div>
+
+    <div class="stat-card"><div class="stat-label">總距離</div><div class="stat-val">≈ 1,000 km</div></div>
+
+    <div class="stat-card"><div class="stat-label">總費用</div><div class="stat-val g" id="s6-cost">$0</div></div>
+
+    <div class="stat-card"><div class="stat-label">預算使用率</div><div class="stat-val" id="s6-pct">0%</div></div>
+
+  </div>
+
+
+
+  <div class="itinerary-table">
+
+    <div class="it-head">
+
+      <div>天數</div><div>城市</div><div>住宿</div><div>餐廳</div><div>地圖連結</div><div>費用</div>
+
+    </div>
+
+    <div id="itRows"></div>
+
+  </div>
+
+
+
+  <div class="export-btns">
+
+    <button class="export-btn primary" onclick="exportGoogleMaps()"><span class="btn-ico">📍</span> 匯出全程到 Google 地圖</button>
+
+    <button class="export-btn" onclick="exportDayByDay()"><span class="btn-ico">🗓</span> 逐日路線連結</button>
+
+    <button class="export-btn" onclick="copyItinerary()"><span class="btn-ico">📋</span> 複製行程摘要</button>
+
+  </div>
+
+
+
+  <div class="tip-box" style="margin-top:20px;">
+
+    <div class="tip-icon">ℹ️</div>
+
+    <div>地圖連結使用真實 Google Maps 路線，每個城市的地標會直接開啟導航。匯出全程會使用多個中繼點串連完整路線。</div>
+
+  </div>
+
+</div>
+
+</div>
+
+
+
+</div><!-- /steps-wrap -->
+
+
+
+<!-- Leaflet CSS & JS -->
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
+
+
+<script>
+
+// ══════════════════════════════════════════════
+
+// ── CONFIG ──
+
+// ══════════════════════════════════════════════
+
+// 🔑 Gemini Proxy（Cloudflare Worker 封裝，Key 由 Worker 代管）
+
+//    僅 localhost 或授權網域可呼叫；留空 = 使用靜態提示 fallback
+
+const GEMINI_PROXY_URL = 'https://hidden-surf-0579.love7053150.workers.dev';
+
+// Gemini 2.5 Flash（gemini-1.5 已下架）
+
+const GEMINI_MODEL     = 'gemini-2.5-flash-preview-04-17';
+
+// ══════════════════════════════════════════════
+
+
+
+// ── STATE ──
+
+const state = {
+
+  budget:12000, days:9, station:'台北', foodBudget:500,
+
+  hotelBudget:1200, hotelType:'bnb', route:'cw', routeType:'coast'
+
+};
+
+
+
+// ── STOPS DATA (真實地理坐標 / OSM-ready) ──
+
+// 這裡使用真實坐標，搜尋使用 Overpass API (OpenStreetMap)
+
+const stopsData = [
+
+  { id:1, name:'台北', day:1, km:0,
+
+    lat:25.0478, lng:121.5169,
+
+    // 備用靜態資料 (Demo 用，正式版改為 Overpass API 查詢)
+
+    hotels:[
+
+      {name:'相遇の旅青年旅館',type:'hostel',price:880,rating:4.5,dist:'0.3km',address:'台北市中正區'},
+
+      {name:'台北車站民宿(示意)',type:'bnb',price:1400,rating:4.3,dist:'0.6km',address:'台北市中正區'},
+
+      {name:'CityInn Hotel Plus 台北車站館',type:'hotel',price:2100,rating:4.4,dist:'0.2km',address:'台北市大同區'},
+
+    ],
+
+    foods:[
+
+      {name:'阜杭豆漿',cuisine:'早餐',price:65,rating:4.8,dist:'0.4km',meal:'早餐',address:'台北市中正區忠孝東路一段108號'},
+
+      {name:'鼎泰豐（信義店）',cuisine:'台菜',price:380,rating:4.7,dist:'1.5km',meal:'正餐',address:'台北市信義區信義路五段7號'},
+
+      {name:'饒河街觀光夜市',cuisine:'夜市',price:200,rating:4.5,dist:'3km',meal:'夜市',address:'台北市松山區饒河街'},
+
+    ],
+
+    stores:[{name:'7-ELEVEN 台北站前店',price:100,rating:4.0,dist:'0.1km',address:'台北市中正區台北車站'}],
+
+    gmapQuery:'台北車站,台灣',
+
+    gmapCoord:'25.0478,121.5169'
+
+  },
+
+  { id:2, name:'宜蘭', day:2, km:98,
+
+    lat:24.7570, lng:121.7526,
+
+    hotels:[
+
+      {name:'礁溪老爺酒店',type:'hotel',price:4800,rating:4.8,dist:'0.5km',address:'宜蘭縣礁溪鄉'},
+
+      {name:'宜蘭騎士民宿(示意)',type:'bnb',price:1100,rating:4.4,dist:'0.7km',address:'宜蘭市'},
+
+    ],
+
+    foods:[
+
+      {name:'林場肉羹',cuisine:'小吃',price:80,rating:4.6,dist:'0.5km',meal:'正餐',address:'宜蘭市中山路二段5號'},
+
+      {name:'宜蘭傳統早市',cuisine:'早餐',price:70,rating:4.4,dist:'0.3km',meal:'早餐',address:'宜蘭市神農路'},
+
+      {name:'羅東夜市',cuisine:'夜市',price:200,rating:4.5,dist:'8km',meal:'夜市',address:'宜蘭縣羅東鎮'},
+
+    ],
+
+    stores:[{name:'7-ELEVEN 宜蘭中山店',price:110,rating:4.0,dist:'0.2km',address:'宜蘭市中山路'}],
+
+    gmapQuery:'宜蘭車站,宜蘭縣,台灣',
+
+    gmapCoord:'24.7570,121.7526'
+
+  },
+
+  { id:3, name:'花蓮', day:3, km:219,
+
+    lat:23.9897, lng:121.6014,
+
+    hotels:[
+
+      {name:'花蓮翰品酒店',type:'hotel',price:2800,rating:4.4,dist:'0.8km',address:'花蓮市國聯一路'},
+
+      {name:'時光1962民宿',type:'bnb',price:1200,rating:4.7,dist:'0.5km',address:'花蓮市'},
+
+    ],
+
+    foods:[
+
+      {name:'公正包子',cuisine:'早餐',price:60,rating:4.7,dist:'0.3km',meal:'早餐',address:'花蓮市公正街115號'},
+
+      {name:'自強夜市',cuisine:'夜市',price:250,rating:4.4,dist:'0.6km',meal:'夜市',address:'花蓮市自強路'},
+
+      {name:'洄瀾灣鮮味廚房',cuisine:'海鮮',price:480,rating:4.5,dist:'1.5km',meal:'正餐',address:'花蓮市中山路'},
+
+    ],
+
+    stores:[{name:'7-ELEVEN 花蓮中山店',price:130,rating:4.1,dist:'0.2km',address:'花蓮市中山路'}],
+
+    gmapQuery:'花蓮車站,花蓮市,台灣',
+
+    gmapCoord:'23.9897,121.6014'
+
+  },
+
+  { id:4, name:'台東', day:4, km:371,
+
+    lat:22.7583, lng:121.1444,
+
+    hotels:[
+
+      {name:'娜路彎大酒店',type:'hotel',price:3600,rating:4.3,dist:'1.5km',address:'台東市中興路'},
+
+      {name:'台東鐵花村周邊民宿(示意)',type:'bnb',price:1400,rating:4.5,dist:'0.5km',address:'台東市鐵花路'},
+
+    ],
+
+    foods:[
+
+      {name:'卑南豬血湯',cuisine:'小吃',price:50,rating:4.5,dist:'0.5km',meal:'早餐',address:'台東市正氣路'},
+
+      {name:'台東觀光夜市',cuisine:'夜市',price:200,rating:4.4,dist:'0.4km',meal:'夜市',address:'台東市中華路'},
+
+    ],
+
+    stores:[{name:'全家 台東中正店',price:120,rating:4.0,dist:'0.3km',address:'台東市中正路'}],
+
+    gmapQuery:'台東車站,台東市,台灣',
+
+    gmapCoord:'22.7583,121.1444'
+
+  },
+
+  { id:5, name:'屏東恆春', day:5, km:493,
+
+    lat:22.0041, lng:120.7464,
+
+    hotels:[
+
+      {name:'墾丁夏都沙灘酒店',type:'hotel',price:5500,rating:4.4,dist:'2km',address:'屏東縣恆春鎮墾丁路451號'},
+
+      {name:'恆春老城民宿(示意)',type:'bnb',price:1800,rating:4.6,dist:'0.3km',address:'屏東縣恆春鎮'},
+
+    ],
+
+    foods:[
+
+      {name:'恆春春捲',cuisine:'小吃',price:50,rating:4.5,dist:'0.2km',meal:'早餐',address:'屏東縣恆春鎮中山路'},
+
+      {name:'墾丁大街夜市',cuisine:'夜市',price:300,rating:4.2,dist:'2km',meal:'夜市',address:'屏東縣恆春鎮墾丁路'},
+
+    ],
+
+    stores:[{name:'7-ELEVEN 恆春城門店',price:110,rating:4.1,dist:'0.3km',address:'屏東縣恆春鎮'}],
+
+    gmapQuery:'恆春鎮,屏東縣,台灣',
+
+    gmapCoord:'22.0041,120.7464'
+
+  },
+
+  { id:6, name:'高雄', day:6, km:594,
+
+    lat:22.6393, lng:120.3025,
+
+    hotels:[
+
+      {name:'高雄漢來大飯店',type:'hotel',price:4500,rating:4.5,dist:'0.8km',address:'高雄市前金區成功一路266號'},
+
+      {name:'高雄驛旅館',type:'hotel',price:1600,rating:4.2,dist:'0.3km',address:'高雄市三民區'},
+
+    ],
+
+    foods:[
+
+      {name:'三鳳中街',cuisine:'小吃',price:150,rating:4.5,dist:'0.5km',meal:'早餐',address:'高雄市三民區三鳳中街'},
+
+      {name:'六合觀光夜市',cuisine:'夜市',price:250,rating:4.4,dist:'1km',meal:'夜市',address:'高雄市新興區六合二路'},
+
+    ],
+
+    stores:[{name:'7-ELEVEN 高雄中山店',price:120,rating:4.0,dist:'0.2km',address:'高雄市前金區中山路'}],
+
+    gmapQuery:'高雄車站,高雄市,台灣',
+
+    gmapCoord:'22.6393,120.3025'
+
+  },
+
+  { id:7, name:'台南', day:7, km:680,
+
+    lat:22.9989, lng:120.2268,
+
+    hotels:[
+
+      {name:'台南大員皇冠假日酒店',type:'hotel',price:5200,rating:4.6,dist:'1km',address:'台南市安平區'},
+
+      {name:'台南老爺行旅',type:'hotel',price:3000,rating:4.5,dist:'0.5km',address:'台南市東區'},
+
+    ],
+
+    foods:[
+
+      {name:'赤崁擔仔麵',cuisine:'台菜',price:120,rating:4.7,dist:'0.3km',meal:'正餐',address:'台南市中西區中正路'},
+
+      {name:'花園夜市',cuisine:'夜市',price:200,rating:4.5,dist:'1.5km',meal:'夜市',address:'台南市北區西門路四段'},
+
+    ],
+
+    stores:[{name:'全家 台南成功店',price:110,rating:4.0,dist:'0.4km',address:'台南市中西區成功路'}],
+
+    gmapQuery:'台南車站,台南市,台灣',
+
+    gmapCoord:'22.9989,120.2268'
+
+  },
+
+  { id:8, name:'嘉義', day:8, km:762,
+
+    lat:23.4801, lng:120.4491,
+
+    hotels:[
+
+      {name:'嘉義福泰桔子商旅',type:'hotel',price:1500,rating:4.3,dist:'0.4km',address:'嘉義市西區'},
+
+      {name:'嘉義背包旅棧(示意)',type:'hostel',price:600,rating:4.1,dist:'0.6km',address:'嘉義市'},
+
+    ],
+
+    foods:[
+
+      {name:'噴水火雞肉飯',cuisine:'台式',price:100,rating:4.8,dist:'0.3km',meal:'正餐',address:'嘉義市中山路486號'},
+
+      {name:'嘉義文化路夜市',cuisine:'夜市',price:180,rating:4.3,dist:'0.5km',meal:'夜市',address:'嘉義市東區文化路'},
+
+    ],
+
+    stores:[{name:'7-ELEVEN 嘉義中山店',price:100,rating:3.9,dist:'0.2km',address:'嘉義市中山路'}],
+
+    gmapQuery:'嘉義車站,嘉義市,台灣',
+
+    gmapCoord:'23.4801,120.4491'
+
+  },
+
+  { id:9, name:'台中', day:9, km:862,
+
+    lat:24.1369, lng:120.6861,
+
+    hotels:[
+
+      {name:'台中日月千禧酒店',type:'hotel',price:4800,rating:4.6,dist:'0.5km',address:'台中市西區'},
+
+      {name:'台中文青民宿(示意)',type:'bnb',price:1200,rating:4.4,dist:'0.3km',address:'台中市中區'},
+
+    ],
+
+    foods:[
+
+      {name:'第二市場台中名產',cuisine:'早餐',price:80,rating:4.6,dist:'0.5km',meal:'早餐',address:'台中市中區三民路二段'},
+
+      {name:'逢甲夜市',cuisine:'夜市',price:280,rating:4.5,dist:'5km',meal:'夜市',address:'台中市西屯區逢甲路'},
+
+    ],
+
+    stores:[{name:'7-ELEVEN 台中火車站店',price:130,rating:4.1,dist:'0.1km',address:'台中市中區台灣大道一段'}],
+
+    gmapQuery:'台中車站,台中市,台灣',
+
+    gmapCoord:'24.1369,120.6861'
+
+  },
+
+];
+
+
+
+// 儲存靜態備用資料 + 初始化 OSM 狀態旗標
+
+stopsData.forEach(s => {
+
+  s._staticHotels  = [...s.hotels];
+
+  s._staticFoods   = [...s.foods];
+
+  s._staticStores  = [...s.stores];
+
+  s._osmLoaded  = false;
+
+  s._osmLoading = false;
+
+});
+
+
+
+const selected = {};
+
+stopsData.forEach(s=>{ selected[s.id]={hotel:null,food:null,store:null}; });
+
+
+
+let activeStop=null, activeTab={}, map=null, mapMarkers={}, candidateMarkers=[], routeLine=null;
+
+let aiTimer=null, aiHideTimer=null;
+
+let currentStep=1;
+
+const completedSteps=new Set();
+
+
+
+// ── AI TIP MESSAGES ──
+
+const aiMsgs = {
+
+  hotel:(id)=>{
+
+    const s=stopsData.find(x=>x.id===id);
+
+    return `🏨 ${s.name} 住宿：建議選擇有自行車停放的民宿，可省去搬運麻煩。備用方案是查 Booking.com 搜尋「${s.name} 民宿 自行車」`;
+
+  },
+
+  food:(id)=>{
+
+    const s=stopsData.find(x=>x.id===id);
+
+    return `🍽 ${s.name} 美食：依你的台式小吃偏好，這裡有多家在地名店。建議選評分 4.5 以上的，通常是當地人推薦！`;
+
+  },
+
+  done:(id)=>{
+
+    const s=stopsData.find(x=>x.id===id);
+
+    const next=stopsData.find(x=>x.id===id+1);
+
+    if(next) return `✅ ${s.name} 完成！下一站 ${next.name} 距離 ${next.km-s.km} km，預計騎行 ${Math.round((next.km-s.km)/20)} 小時。點選下一個城市繼續選擇`;
+
+    return `🎉 全部城市選擇完成！點右下角「確認行程」進入匯出步驟`;
+
+  },
+
+  overBudget:()=>`⚠️ 預算已用超過八成！接下來建議選擇青年旅館（$500-800）或便利商店解決一餐，把省下的錢花在特色體驗上`,
+
+};
+
+
+
+function showAI(msg) {
+
+  clearInterval(aiTimer); clearTimeout(aiHideTimer);
+
+  const el=document.getElementById('aiBubble'), txt=document.getElementById('aiTxt');
+
+  el.style.display='block'; txt.className='ai-txt'; txt.textContent='';
+
+  let i=0;
+
+  aiTimer=setInterval(()=>{ txt.textContent+=msg[i++]; if(i>=msg.length){clearInterval(aiTimer);txt.className='ai-txt done';} },18);
+
+  aiHideTimer=setTimeout(()=>closeAI(),7000);
+
+}
+
+function closeAI(){document.getElementById('aiBubble').style.display='none';clearInterval(aiTimer);clearTimeout(aiHideTimer);}
+
+
+
+// ══════════════════════════════════════════════
+
+// ── OVERPASS API（OpenStreetMap 真實店家查詢）──
+
+// ══════════════════════════════════════════════
+
+async function postOverpass(query) {
+
+  const res = await fetch('https://overpass-api.de/api/interpreter', {
+
+    method: 'POST',
+
+    headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+
+    body: 'data=' + encodeURIComponent(query)
+
+  });
+
+  if (!res.ok) throw new Error('Overpass HTTP ' + res.status);
+
+  return res.json();
+
+}
+
+
+
+function parseOSM(data, type) {
+
+  if (!data?.elements) return [];
+
+  const priceDefault = {hotel:1800, hostel:650, guest_house:900, motel:1000,
+
+                        restaurant:180, cafe:100, food_court:150};
+
+  return data.elements.map(e => {
+
+    const tags = e.tags || {};
+
+    const name = (tags['name:zh'] || tags.name || '').trim();
+
+    if (!name) return null;                          // 過濾無名稱
+
+    const lat = e.type === 'way' ? e.center?.lat : e.lat;
+
+    const lng = e.type === 'way' ? e.center?.lon  : e.lon;
+
+    const addrParts = [tags['addr:city'], tags['addr:street'], tags['addr:housenumber']].filter(Boolean);
+
+    const addr = tags['addr:full'] || addrParts.join('') || '';
+
+    let price = 0;
+
+    if (type === 'hotel') {
+
+      const tt = tags.tourism || 'hotel';
+
+      price = parseInt(tags['rooms:price'] || tags.price || 0) || priceDefault[tt] || 1200;
+
+    } else if (type === 'food') {
+
+      price = parseInt(tags.price || 0) || priceDefault[tags.amenity] || 150;
+
+    } else { price = 100; }
+
+    return {
+
+      name, type: tags.tourism || tags.amenity || 'venue',
+
+      price, address: addr, lat, lng,
+
+      cuisine: tags.cuisine ? tags.cuisine.replace(/;.*/, '') : null,
+
+      meal: type === 'food' ? (tags.amenity === 'cafe' ? '早餐' : '正餐') : null,
+
+      _osm: true
+
+    };
+
+  }).filter(Boolean);
+
+}
+
+
+
+// ── 根據用戶偏好建立 Overpass 查詢字串 ──
+
+function buildHotelQuery(lat, lng) {
+
+  // 依使用者在 Step 3 選的住宿類型 → 對應 OSM tourism 標籤
+
+  const tagMap = {
+
+    camping:  `"tourism"="camp_site"`,
+
+    hostel:   `"tourism"~"^(hostel|chalet)$"`,
+
+    bnb:      `"tourism"~"^(guest_house|bed_and_breakfast)$"`,
+
+    business: `"tourism"="hotel"`,
+
+    boutique: `"tourism"="hotel"`   // boutique 也查 hotel，parseOSM 後端再依 stars 排序
+
+  };
+
+  const filter = tagMap[state.hotelType] || `"tourism"~"^(hotel|hostel|guest_house)$"`;
+
+  return `[out:json][timeout:25];(node[${filter}](around:1500,${lat},${lng});way[${filter}](around:1500,${lat},${lng}););out center 10;`;
+
+}
+
+
+
+function buildFoodQuery(lat, lng) {
+
+  // 是否選了「素食友善」
+
+  const isVeg = [...document.querySelectorAll('#step2 .tag-chip.active')]
+
+    .some(el => el.textContent.includes('素食'));
+
+  const vegFilter = isVeg ? `["diet:vegetarian"~"^(yes|only)$"]` : '';
+
+  return `[out:json][timeout:25];(node["amenity"~"^(restaurant|cafe|food_court)$"]["name"]${vegFilter}(around:1500,${lat},${lng}););out body 15;`;
+
+}
+
+
+
+function buildStoreQuery(lat, lng) {
+
+  return `[out:json][timeout:25];(node["name"~"7-Eleven|全家|萊爾富|OK",i](around:1000,${lat},${lng});node["shop"="convenience"](around:800,${lat},${lng}););out body 8;`;
+
+}
+
+
+
+async function fetchOSMVenues(stop) {
+
+  if (stop._osmLoaded || stop._osmLoading) return;
+
+  stop._osmLoading = true;
+
+  renderStops(); // 顯示 loading skeleton
+
+
+
+  const {lat, lng} = stop;
+
+  try {
+
+    const [hd, fd, sd] = await Promise.all([
+
+      postOverpass(buildHotelQuery(lat, lng)),
+
+      postOverpass(buildFoodQuery(lat, lng)),
+
+      postOverpass(buildStoreQuery(lat, lng))
+
+    ]);
+
+
+
+    const h = parseOSM(hd, 'hotel');
+
+    const f = parseOSM(fd, 'food');
+
+    const s = parseOSM(sd, 'store');
+
+
+
+    // OSM 有資料就用真實資料，否則靜態備用（明確標示為示範）
+
+    stop.hotels = h.length ? h : stop._staticHotels.map(v=>({...v,_demo:true}));
+
+    stop.foods  = f.length ? f : stop._staticFoods.map(v=>({...v,_demo:true}));
+
+    stop.stores = s.length ? s : stop._staticStores.map(v=>({...v,_demo:true}));
+
+
+
+    // boutique 排序：有 stars 的優先
+
+    if (state.hotelType === 'boutique') {
+
+      stop.hotels.sort((a,b)=>(b.stars||0)-(a.stars||0));
+
+    }
+
+  } catch(err) {
+
+    console.warn('[Overpass]', stop.name, err.message);
+
+    stop.hotels = stop._staticHotels.map(v=>({...v,_demo:true}));
+
+    stop.foods  = stop._staticFoods.map(v=>({...v,_demo:true}));
+
+    stop.stores = stop._staticStores.map(v=>({...v,_demo:true}));
+
+  }
+
+
+
+  stop._osmLoaded  = true;
+
+  stop._osmLoading = false;
+
+  renderStops();
+
+  if (map && activeStop === stop.id) addCandidateMarkers(stop);
+
+}
+
+
+
+// ══════════════════════════════════════════════
+
+// ── GEMINI 2.5 AI 建議 ──
+
+// ══════════════════════════════════════════════
+
+async function callGemini(prompt) {
+
+  // 透過 Cloudflare Worker proxy（Key 由 Worker 代管，不外露）
+
+  const url = `${GEMINI_PROXY_URL}/v1beta/models/${GEMINI_MODEL}:generateContent`;
+
+  const res = await fetch(url, {
+
+    method: 'POST',
+
+    headers: {'Content-Type': 'application/json'},
+
+    body: JSON.stringify({
+
+      contents: [{parts: [{text: prompt}]}],
+
+      generationConfig: {maxOutputTokens: 120, temperature: 0.8}
+
+    })
+
+  });
+
+  if (!res.ok) throw new Error('Proxy ' + res.status);
+
+  const data = await res.json();
+
+  return data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || null;
+
+}
+
+
+
+async function showAIForStop(stopId, tabType) {
+
+  const stop = stopsData.find(s => s.id === stopId);
+
+  if (!stop) return;
+
+
+
+  // Proxy URL 有設定時呼叫 Gemini（localhost / 授權網域才有效）
+
+  if (GEMINI_PROXY_URL) {
+
+    const hotelLabel = {camping:'露營',hostel:'背包旅館',bnb:'民宿',business:'商務飯店',boutique:'精品飯店'}[state.hotelType] || '民宿';
+
+    const foodTags   = [...document.querySelectorAll('.tag-chip.active')].map(el => el.textContent.trim()).join('、') || '台式小吃';
+
+    const prompt = tabType === 'hotel'
+
+      ? `你是台灣環島騎行顧問，用繁體中文簡短回覆（50字以內），根據偏好（住宿：${hotelLabel}，預算：$${state.hotelBudget}/晚）給出${stop.name}住宿建議`
+
+      : `你是台灣環島騎行顧問，用繁體中文簡短回覆（50字以內），根據飲食偏好（${foodTags}，預算：$${state.foodBudget}/天）給出${stop.name}餐廳建議`;
+
+
+
+    // 先顯示「思考中」
+
+    const el = document.getElementById('aiBubble'), txt = document.getElementById('aiTxt');
+
+    clearInterval(aiTimer); clearTimeout(aiHideTimer);
+
+    el.style.display = 'block'; txt.className = 'ai-txt done'; txt.textContent = '✦ 思考中...';
+
+
+
+    try {
+
+      const resp = await callGemini(prompt);
+
+      if (resp) { showAI('✦ ' + resp); return; }
+
+    } catch(e) { console.warn('[Gemini]', e.message); }
+
+  }
+
+  // Fallback：靜態訊息
+
+  if (tabType === 'hotel') showAI(aiMsgs.hotel(stopId));
+
+  else if (tabType === 'food') showAI(aiMsgs.food(stopId));
+
+}
+
+
+
+// ── STEP NAV ──
+
+function nextStep(n){ completedSteps.add(currentStep); goStep(n); }
+
+function goStep(n) {
+
+  document.getElementById('step'+currentStep).classList.remove('active');
+
+  currentStep=n;
+
+  document.getElementById('step'+n).classList.add('active');
+
+  document.querySelectorAll('.snav-item').forEach((el,i)=>{
+
+    el.classList.remove('active','done');
+
+    const sn=i+1;
+
+    if(sn===n) el.classList.add('active');
+
+    else if(completedSteps.has(sn)) el.classList.add('done');
+
+    el.querySelector('.snav-dot').textContent=completedSteps.has(sn)?'✓':sn;
+
+  });
+
+  // 進入 Step 5：鎖定 body 滾動 + 初始化地圖
+
+  if(n===5){
+
+    document.body.classList.add('plan-active');
+
+    setTimeout(()=>{
+
+      initPlanner();
+
+      if(map) map.invalidateSize(); // 確保地圖大小正確
+
+    },150);
+
+  } else {
+
+    document.body.classList.remove('plan-active');
+
+  }
+
+  if(n===6) buildSummary();
+
+  window.scrollTo(0,0);
+
+}
+
+
+
+// ── STEP 1-4 CONTROLS ──
+
+function updateBudget(v) {
+
+  state.budget=parseInt(v);
+
+  document.getElementById('budgetNum').textContent=parseInt(v).toLocaleString();
+
+  const badge=document.getElementById('budgetBadge');
+
+  if(v<6000){badge.innerHTML='<span class="bb-icon">🥾</span> 省錢挑戰款（需精打細算）';}
+
+  else if(v<15000){badge.innerHTML='<span class="bb-icon">🎒</span> 舒適騎行款（含住宿、餐飲、雜費）';}
+
+  else if(v<30000){badge.innerHTML='<span class="bb-icon">🌟</span> 享受旅行款（可選精品住宿）';}
+
+  else{badge.innerHTML='<span class="bb-icon">👑</span> 豪華環島款（住五星體驗台灣）';}
+
+  checkHotelBudgetWarn();
+
+}
+
+function updateFoodBudget(v){
+
+  state.foodBudget=parseInt(v);
+
+  document.getElementById('foodBudgetNum').textContent=parseInt(v).toLocaleString();
+
+  document.getElementById('foodBudgetNum2').textContent=parseInt(v).toLocaleString();
+
+  document.getElementById('foodTotal').textContent='$'+(parseInt(v)*state.days).toLocaleString();
+
+}
+
+function updateHotelBudget(v){
+
+  state.hotelBudget=parseInt(v);
+
+  document.getElementById('hotelBudgetNum').textContent=parseInt(v).toLocaleString();
+
+  checkHotelBudgetWarn();
+
+}
+
+function checkHotelBudgetWarn(){
+
+  const warn=document.getElementById('hotelBudgetWarn');
+
+  if(warn){ warn.style.display=(state.hotelBudget*state.days > state.budget*0.6)?'flex':'none'; }
+
+}
+
+function setDay(d,el){
+
+  document.querySelectorAll('.day-chip').forEach(b=>b.classList.remove('active'));
+
+  el.classList.add('active');
+
+  const cw=document.getElementById('customDayWrap');
+
+  if(d===0){cw.style.display='block';state.days=10;}
+
+  else{cw.style.display='none';state.days=d;document.getElementById('dayCount').textContent=d;}
+
+  updateFoodBudget(state.foodBudget);
+
+}
+
+function toggleTag(el){el.classList.toggle('active');}
+
+function toggleCheck(el){
+
+  el.classList.toggle('active');
+
+  el.querySelector('.check-box').textContent=el.classList.contains('active')?'✓':'';
+
+}
+
+function selectHotel(el,type){
+
+  document.querySelectorAll('.hotel-card').forEach(c=>c.classList.remove('active'));
+
+  el.classList.add('active'); state.hotelType=type;
+
+  const d={camping:400,hostel:700,bnb:1200,business:2200,boutique:4500};
+
+  const v=d[type]||1200;
+
+  document.getElementById('hotelBudgetSlider').value=v;
+
+  updateHotelBudget(v);
+
+}
+
+function selectRoute(dir){
+
+  document.getElementById('cwCard').classList.toggle('active',dir==='cw');
+
+  document.getElementById('ccwCard').classList.toggle('active',dir==='ccw');
+
+  state.route=dir;
+
+}
+
+function setRouteType(t,el){
+
+  document.querySelectorAll('#step4 .day-chip').forEach(b=>b.classList.remove('active'));
+
+  el.classList.add('active'); state.routeType=t;
+
+}
+
+
+
+// ── STOPS PREVIEW (Step 4) ──
+
+function buildStopsPreview(){
+
+  const list=document.getElementById('stopsPreviewList');
+
+  list.innerHTML='';
+
+  stopsData.forEach((s,i)=>{
+
+    const prev=i>0?stopsData[i-1]:null;
+
+    const diff=prev?s.km-prev.km:0;
+
+    const div=document.createElement('div'); div.className='stop-prev-row';
+
+    div.innerHTML=`<div class="stop-dot-sm"></div><div class="stop-prev-city">${s.name}</div><div class="stop-prev-km">${diff>0?'+'+diff+' km':''}</div>`;
+
+    list.appendChild(div);
+
+  });
+
+}
+
+
+
+// ── PLANNER (Step 5) ──
+
+function initPlanner(){
+
+  if(!map){
+
+    map=L.map('leafletMap',{zoomControl:true}).setView([23.5,121.0],8);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+
+      attribution:'© <a href="https://www.openstreetmap.org">OpenStreetMap</a> 貢獻者',
+
+      maxZoom:19
+
+    }).addTo(map);
+
+    // Add route polyline
+
+    const latlngs=stopsData.map(s=>[s.lat,s.lng]);
+
+    routeLine=L.polyline(latlngs,{color:'#2E7D52',weight:3,opacity:.6,dashArray:'8,5'}).addTo(map);
+
+    // Add main stop markers
+
+    stopsData.forEach(s=>{
+
+      const icon=L.divIcon({
+
+        className:'',
+
+        html:`<div style="width:28px;height:28px;border-radius:50%;background:#2E7D52;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.25);display:flex;align-items:center;justify-content:center;font-size:11px;font-family:'DM Mono',monospace;color:#fff;font-weight:500;">${s.id}</div>`,
+
+        iconSize:[28,28], iconAnchor:[14,14]
+
+      });
+
+      const m=L.marker([s.lat,s.lng],{icon}).addTo(map);
+
+      const isDoneS=()=>selected[s.id].hotel!==null&&selected[s.id].food!==null;
+
+      m.bindPopup(`<div class="lf-popup-title">Day ${s.day} · ${s.name}</div>
+
+        <div class="lf-popup-meta">${s.km} km 累計</div>
+
+        <button class="lf-popup-pick" onclick="expandStop(${s.id});map.closePopup()">展開選擇住宿與餐廳</button>`);
+
+      m.on('click',()=>{ toggleStop(s.id); });
+
+      mapMarkers[s.id]=m;
+
+    });
+
+  }
+
+  renderStops();
+
+  // 確保地圖在 DOM 完全繪製後才計算大小
+
+  requestAnimationFrame(()=>{ if(map) map.invalidateSize(); });
+
+  setTimeout(()=>showAI('👆 點選左側城市展開，選擇住宿與餐廳。📍 按鈕在地圖上查看位置，確認後點「選擇」'),1000);
+
+}
+
+
+
+function expandStop(id){
+
+  map.closePopup();
+
+  if(activeStop!==id){ toggleStop(id); }
+
+}
+
+
+
+function clearCandidateMarkers(){
+
+  candidateMarkers.forEach(m=>map.removeLayer(m));
+
+  candidateMarkers=[];
+
+}
+
+
+
+function addCandidateMarkers(stop){
+
+  clearCandidateMarkers();
+
+  const tab=activeTab[stop.id]||0;
+
+  const venues=tab===0?stop.hotels:tab===1?stop.foods:stop.stores;
+
+  const colors=['#2563A8','#C4601A','#7C3AED'];
+
+  const color=colors[tab];
+
+  const typeKey=['hotel','food','store'][tab];
+
+  const typeLabel=['住宿','餐廳','便利商店'][tab];
+
+
+
+  venues.forEach((v,i)=>{
+
+    const hasCoord = v.lat != null && v.lng != null;
+
+    const mlat = hasCoord ? v.lat : stop.lat + (Math.random()-0.5)*0.016;
+
+    const mlng = hasCoord ? v.lng : stop.lng + (Math.random()-0.5)*0.016;
+
+    const isSel = selected[stop.id][typeKey]===i;
+
+    const emoji = tab===0?'🏨':tab===1?'🍽':'🏪';
+
+
+
+    // 標記樣式：已選 = 綠色，預覽中 = 深色，一般 = 主色
+
+    const bg = isSel ? '#2E7D52' : color;
+
+    const icon = L.divIcon({
+
+      className:'',
+
+      html:`<div style="width:28px;height:28px;border-radius:50%;background:${bg};border:2.5px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.25);display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;transition:transform .15s;" title="${v.name}">${isSel?'✓':emoji}</div>`,
+
+      iconSize:[28,28], iconAnchor:[14,14]
+
+    });
+
+    const m = L.marker([mlat, mlng], {icon}).addTo(map);
+
+
+
+    // 彈窗內容：展示資訊 + 「選擇此...」按鈕
+
+    const priceLabel = typeKey==='food' ? `每人約 $${v.price}` : `$${v.price}/晚`;
+
+    const sourceBadge = v._osm ? '📍 OSM 真實資料' : v._demo ? '⚠️ 示範資料' : '';
+
+    const addrLine = v.address ? `<div style="font-size:11px;color:#666;margin-top:2px;">${v.address}</div>` : '';
+
+    const popupHtml = `
+
+      <div class="lf-popup-title">${emoji} ${v.name}</div>
+
+      ${addrLine}
+
+      <div class="lf-popup-meta" style="margin-top:4px;">
+
+        <span class="lf-popup-price">${priceLabel}</span>
+
+        ${v.cuisine ? ` · ${v.cuisine}` : ''}
+
+      </div>
+
+      ${sourceBadge ? `<div style="font-size:10px;color:#888;margin-top:3px;">${sourceBadge}</div>` : ''}
+
+      <button class="lf-popup-pick" onclick="pickVenue(${stop.id},'${typeKey}',${i});map.closePopup()">
+
+        ✓ 選擇此${typeLabel}
+
+      </button>`;
+
+    m.bindPopup(popupHtml, {maxWidth:220});
+
+
+
+    // 點標記 → 開彈窗 + 高亮左側行
+
+    m.on('click', ()=>{ highlightVenueRow(stop.id, typeKey, i); });
+
+    m.bindTooltip(v.name, {permanent:false, direction:'top', offset:[0,-4]});
+
+    candidateMarkers.push(m);
+
+  });
+
+}
+
+
+
+// 高亮左側 venue row + 開對應地圖 popup（預覽，不自動選取）
+
+function highlightVenueRow(stopId, typeKey, idx){
+
+  // 高亮左側對應 row
+
+  document.querySelectorAll('#stopsList .venue').forEach(el=>{
+
+    el.classList.remove('previewing');
+
+  });
+
+  const target = document.querySelector(`#stopsList .venue[data-idx="${idx}"][data-type="${typeKey}"]`);
+
+  if(target) target.classList.add('previewing');
+
+
+
+  if(!map) return;
+
+  const tabIdx = ['hotel','food','store'].indexOf(typeKey);
+
+  const stop = stopsData.find(s=>s.id===stopId);
+
+  if(!stop) return;
+
+  const venues = tabIdx===0?stop.hotels:tabIdx===1?stop.foods:stop.stores;
+
+  const v = venues[idx];
+
+  if(!v) return;
+
+
+
+  // 關閉所有已開啟的 popup，開啟此 marker 的 popup
+
+  if(activeTab[stopId]===tabIdx && candidateMarkers[idx]){
+
+    map.closePopup();
+
+    candidateMarkers[idx].openPopup();
+
+    // 有真實座標才 pan（避免用隨機偏移跳到野外）
+
+    if(v.lat != null && v.lng != null){
+
+      map.panTo([v.lat, v.lng], {animate:true, duration:0.6});
+
+    }
+
+  }
+
+}
+
+
+
+// ── RENDER LEFT PANEL ──
+
+function renderStops(){
+
+  const list=document.getElementById('stopsList');
+
+  list.innerHTML='';
+
+  stopsData.forEach(stop=>{
+
+    const iA=stop.id===activeStop;
+
+    const sel=selected[stop.id];
+
+    const isDone=sel.hotel!==null&&sel.food!==null;
+
+    const div=document.createElement('div');
+
+    div.className='stop-item'+(iA?' is-active':'')+(isDone?' is-done':'');
+
+    const hChip=sel.hotel!==null?'<div class="sc ok">住✓</div>':'<div class="sc req">住?</div>';
+
+    const fChip=sel.food!==null?'<div class="sc ok">食✓</div>':'<div class="sc">食</div>';
+
+    const nudge=(!iA&&!isDone)?'<div class="stop-nudge">點我選擇</div>':'';
+
+    div.innerHTML=`
+
+      <div class="stop-hdr" onclick="toggleStop(${stop.id})">
+
+        <div class="sn">${isDone?'✓':stop.id}</div>
+
+        <div class="si">
+
+          <div class="si-name">Day ${stop.day} · ${stop.name}</div>
+
+          <div class="si-meta">${stop.km} km 累計</div>
+
+        </div>
+
+        <div class="si-chips">${hChip}${fChip}</div>
+
+        ${nudge}
+
+      </div>
+
+      ${iA?renderCard(stop):''}
+
+    `;
+
+    list.appendChild(div);
+
+  });
+
+  updateCosts();
+
+}
+
+
+
+function renderCard(stop){
+
+  // ── Loading skeleton（Overpass 查詢中）──
+
+  if(stop._osmLoading){
+
+    return `<div class="stop-card">
+
+      <div class="card-body">
+
+        <div class="loading-state">
+
+          <div>🔍 查詢 <strong>${stop.name}</strong> 真實店家中...</div>
+
+          <div class="loading-dots"><span></span><span></span><span></span></div>
+
+          <div style="font-size:11px;color:var(--text3);margin-top:8px;">資料來源：OpenStreetMap Overpass API</div>
+
+        </div>
+
+      </div>
+
+    </div>`;
+
+  }
+
+  const tab=activeTab[stop.id]||0;
+
+  const sel=selected[stop.id];
+
+  const isDone=sel.hotel!==null&&sel.food!==null;
+
+  if(isDone&&tab===0){
+
+    // Show done state with edit option
+
+    const h=stop.hotels[sel.hotel], f=stop.foods[sel.food];
+
+    return `<div class="stop-card">
+
+      <div class="card-body">
+
+        <div class="stop-done-panel">
+
+          <div class="sdp-ico">✅</div>
+
+          <div style="flex:1;min-width:0;">
+
+            <div class="sdp-txt">
+
+              <strong>${stop.name}</strong> 已完成選擇<br>
+
+              🏨 ${h?h.name:'（未選）'}<br>
+
+              🍽 ${f?f.name:'（未選）'}
+
+            </div>
+
+            <div class="sdp-edit" onclick="resetStop(${stop.id})">重新選擇 →</div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>`;
+
+  }
+
+  return `<div class="stop-card">
+
+    <div class="card-tabs">
+
+      <div class="ctab${tab===0?' on':''}" onclick="setTab(${stop.id},0)">🏨 住宿${sel.hotel===null?'<div class="badge">!</div>':''}</div>
+
+      <div class="ctab${tab===1?' on':''}" onclick="setTab(${stop.id},1)">🍽 餐廳</div>
+
+      <div class="ctab${tab===2?' on':''}" onclick="setTab(${stop.id},2)">🏪 便利店</div>
+
+    </div>
+
+    <div class="card-body">
+
+      ${tab===0?renderVenues(stop,stop.hotels,'hotel'):''}
+
+      ${tab===1?renderFoodTab(stop):''}
+
+      ${tab===2?renderVenues(stop,stop.stores,'store'):''}
+
+    </div>
+
+  </div>`;
+
+}
+
+
+
+function renderFoodTab(stop){
+
+  return `<div class="fpills">
+
+    <div class="fpill on" onclick="filterFood(event,'all',${stop.id})">全部</div>
+
+    <div class="fpill" onclick="filterFood(event,'早餐',${stop.id})">早餐</div>
+
+    <div class="fpill" onclick="filterFood(event,'正餐',${stop.id})">正餐</div>
+
+    <div class="fpill" onclick="filterFood(event,'夜市',${stop.id})">夜市</div>
+
+  </div>
+
+  <div id="foodList_${stop.id}">${renderVenues(stop,stop.foods,'food')}</div>`;
+
+}
+
+
+
+function filterFood(e,type,stopId){
+
+  e.target.closest('.fpills').querySelectorAll('.fpill').forEach(p=>p.classList.remove('on'));
+
+  e.target.classList.add('on');
+
+  const stop=stopsData.find(s=>s.id===stopId);
+
+  const filtered=type==='all'?stop.foods:stop.foods.filter(f=>f.meal===type);
+
+  document.getElementById('foodList_'+stopId).innerHTML=renderVenues(stop,filtered,'food');
+
+}
+
+
+
+function renderVenues(stop,venues,type){
+
+  if(!venues||venues.length===0) return `<div class="empty-state"><div class="empty-state-ico">🔍</div><div class="empty-state-txt">此分類暫無資料<br><span style="font-size:10px;">OSM 查無結果</span></div></div>`;
+
+  const icon=type==='hotel'?'🏨':type==='food'?'🍽':'🏪';
+
+  return venues.map((v,i)=>{
+
+    const isSel = selected[stop.id][type]===i;
+
+    const priceLabel = type==='food' ? '每人約 $'+v.price : '$'+v.price+'/晚';
+
+    // ✅ 有真實座標 → 用座標定位（精確，不會跳到別家）
+
+    // ✅ 無座標 → 用名稱搜尋（OSM 資料應都有座標）
+
+    const gmapLink = (v.lat && v.lng)
+
+      ? `https://www.google.com/maps/search/?api=1&query=${v.lat},${v.lng}(${encodeURIComponent(v.name)})`
+
+      : `https://www.google.com/maps/search/${encodeURIComponent(v.name+(v.address?' '+v.address:''))}`;
+
+    // 來源 badge
+
+    const badge = v._osm
+
+      ? `<span class="v-osm-badge">📍 OSM</span>`
+
+      : v._demo
+
+        ? `<span class="v-demo-badge">示範資料</span>`
+
+        : '';
+
+    const cuisineTag = v.cuisine ? `<span class="v-cuisine">${v.cuisine}</span>` : '';
+
+    const ratingTag  = (!v._osm && !v._demo && v.rating) ? `<span class="v-star">★ ${v.rating}</span>` : '';
+
+    const addr = v.address ? `<div class="v-addr">${v.address}</div>` : '';
+
+
+
+    return `<div class="venue${isSel?' picked':''}"
+
+        data-idx="${i}" data-type="${type}"
+
+        onclick="highlightVenueRow(${stop.id},'${type}',${i})">
+
+      <div class="v-icon">${isSel?'✓':icon}</div>
+
+      <div class="v-info">
+
+        <div class="v-name">${v.name}</div>
+
+        <div class="v-tags">${cuisineTag}${ratingTag}${badge}</div>
+
+        ${addr}
+
+      </div>
+
+      <div class="v-right">
+
+        <div class="v-price">${priceLabel}</div>
+
+        <div class="v-actions">
+
+          <button class="v-btn-map" title="在地圖上查看位置"
+
+            onclick="event.stopPropagation();highlightVenueRow(${stop.id},'${type}',${i})">📍</button>
+
+          <button class="v-btn-pick"
+
+            onclick="event.stopPropagation();pickVenue(${stop.id},'${type}',${i})">
+
+            ${isSel?'✓ 已選':'選擇'}
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>`;
+
+  }).join('');
+
+}
+
+
+
+// 重新選擇：清除此站所有已選項目，回到住宿 tab
+
+function resetStop(stopId){
+
+  selected[stopId]={hotel:null,food:null,store:null};
+
+  activeTab[stopId]=0;
+
+  updateMainMarker(stopId,false);
+
+  renderStops();
+
+  saveProgress();
+
+  const stop=stopsData.find(s=>s.id===stopId);
+
+  if(stop&&map) addCandidateMarkers(stop);
+
+}
+
+
+
+function pickVenue(stopId,type,idx){
+
+  selected[stopId][type]=idx;
+
+  const stop=stopsData.find(s=>s.id===stopId);
+
+  saveProgress(); // ← 每次選擇自動儲存到 localStorage
+
+  if(type==='hotel'&&selected[stopId].food===null){
+
+    setTimeout(()=>{ setTab(stopId,1); showAIForStop(stopId,'food'); },280);
+
+  } else if(type==='food'){
+
+    if(selected[stopId].hotel!==null){
+
+      setTimeout(()=>{
+
+        showAI(aiMsgs.done(stopId));
+
+        updateMainMarker(stopId,true);
+
+        const next=stopsData.find(s=>s.id===stopId+1&&(selected[s.id].hotel===null||selected[s.id].food===null));
+
+        if(next){
+
+          setTimeout(()=>{
+
+            activeStop=next.id; activeTab[next.id]=0;
+
+            renderStops();
+
+            showAIForStop(next.id,'hotel');
+
+            focusMap(next);
+
+            fetchOSMVenues(next); // 預先載入下一站
+
+          },1100);
+
+          return;
+
+        } else renderStops();
+
+      },350);
+
+      return;
+
+    }
+
+  }
+
+  updateMainMarker(stopId,false);
+
+  renderStops();
+
+  // 重繪候選標記（更新已選狀態 = 綠色）
+
+  if(activeStop===stopId&&map) addCandidateMarkers(stop);
+
+  checkBudgetWarn();
+
+  // 關閉彈窗避免遮擋
+
+  if(map) map.closePopup();
+
+}
+
+
+
+function updateMainMarker(stopId,isDone){
+
+  if(!mapMarkers[stopId]||!map) return;
+
+  const s=stopsData.find(x=>x.id===stopId);
+
+  const color=isDone?'#2E7D52':'#2563A8';
+
+  const icon=L.divIcon({
+
+    className:'',
+
+    html:`<div style="width:28px;height:28px;border-radius:50%;background:${color};border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.25);display:flex;align-items:center;justify-content:center;font-size:11px;font-family:'DM Mono',monospace;color:#fff;font-weight:500;">${isDone?'✓':s.id}</div>`,
+
+    iconSize:[28,28], iconAnchor:[14,14]
+
+  });
+
+  mapMarkers[stopId].setIcon(icon);
+
+}
+
+
+
+function focusMap(stop){
+
+  if(!map) return;
+
+  map.flyTo([stop.lat,stop.lng],12,{duration:1});
+
+  document.getElementById('mapTopBar').style.display='flex';
+
+  document.getElementById('mapTopTxt').textContent='聚焦：'+stop.name;
+
+}
+
+
+
+function checkBudgetWarn(){
+
+  const total=calcTotal();
+
+  if(total/state.budget>0.8) showAI(aiMsgs.overBudget());
+
+}
+
+
+
+function calcTotal(){
+
+  let t=0;
+
+  stopsData.forEach(stop=>{
+
+    const s=selected[stop.id];
+
+    if(s.hotel!==null) t+=stop.hotels[s.hotel].price;
+
+    if(s.food!==null) t+=stop.foods[s.food].price;
+
+    if(s.store!==null) t+=stop.stores[s.store].price;
+
+  });
+
+  return t;
+
+}
+
+
+
+function updateCosts(){
+
+  let hTotal=0,fTotal=0;
+
+  stopsData.forEach(stop=>{
+
+    const s=selected[stop.id];
+
+    if(s.hotel!==null) hTotal+=stop.hotels[s.hotel].price;
+
+    if(s.food!==null) fTotal+=stop.foods[s.food].price;
+
+  });
+
+  const total=hTotal+fTotal, remaining=state.budget-total;
+
+  const pct=Math.min(100,Math.round(total/state.budget*100));
+
+  document.getElementById('hotelSum').textContent='$'+hTotal.toLocaleString();
+
+  document.getElementById('foodSum').textContent='$'+fTotal.toLocaleString();
+
+  document.getElementById('budgetLeft').textContent='$'+remaining.toLocaleString();
+
+  document.getElementById('budgetLeft').className='cc-val'+(remaining<0?' r':'');
+
+  document.getElementById('lpTotal').textContent='$'+total.toLocaleString()+' 已使用';
+
+  document.getElementById('lpBudget').textContent='預算 $'+state.budget.toLocaleString();
+
+  const fill=document.getElementById('budgetFill');
+
+  fill.style.width=pct+'%';
+
+  fill.style.background=pct>85?'var(--red)':pct>65?'var(--orange)':'var(--green)';
+
+  const done=stopsData.filter(s=>selected[s.id].hotel!==null&&selected[s.id].food!==null).length;
+
+  document.getElementById('doneCount').textContent=done+'/'+stopsData.length;
+
+}
+
+
+
+function toggleStop(id){
+
+  if(activeStop===id){
+
+    activeStop=null; clearCandidateMarkers();
+
+    document.getElementById('mapTopBar').style.display='none';
+
+  } else {
+
+    activeStop=id;
+
+    if(!activeTab[id]) activeTab[id]=0;
+
+    const stop=stopsData.find(s=>s.id===id);
+
+    focusMap(stop);
+
+    // AI 建議（Gemini 或靜態 fallback）
+
+    setTimeout(()=>showAIForStop(id, activeTab[id]===0?'hotel':'food'), 300);
+
+    // 觸發 Overpass 查詢（若尚未載入）
+
+    fetchOSMVenues(stop);
+
+  }
+
+  renderStops();
+
+}
+
+
+
+function setTab(stopId,tab){
+
+  activeTab[stopId]=tab;
+
+  const stop=stopsData.find(s=>s.id===stopId);
+
+  if(tab===0) showAIForStop(stopId,'hotel');
+
+  else if(tab===1) showAIForStop(stopId,'food');
+
+  renderStops();
+
+  if(map&&activeStop===stopId) addCandidateMarkers(stop);
+
+}
+
+
+
+// ── SUMMARY ──
+
+function buildSummary(){
+
+  const total=calcTotal(), pct=Math.round(total/state.budget*100);
+
+  document.getElementById('s6-cost').textContent='$'+total.toLocaleString();
+
+  document.getElementById('s6-days').textContent=state.days+' 天';
+
+  const pctEl=document.getElementById('s6-pct');
+
+  pctEl.textContent=pct+'%';
+
+  pctEl.style.color=pct>85?'var(--red)':pct>65?'var(--orange)':'var(--green)';
+
+  const rows=document.getElementById('itRows');
+
+  rows.innerHTML='';
+
+  stopsData.forEach(stop=>{
+
+    const s=selected[stop.id];
+
+    const h=s.hotel!==null?stop.hotels[s.hotel]:null;
+
+    const f=s.food!==null?stop.foods[s.food]:null;
+
+    const dayCost=(h?h.price:0)+(f?f.price:0);
+
+    // ✅ 城市地圖連結：用真實座標定位，不用名稱搜尋
+
+    // ✅ 城市地圖連結：用真實座標定位
+
+    const cityGmap=`https://www.google.com/maps/search/?api=1&query=${stop.lat},${stop.lng}(${encodeURIComponent(stop.name)})`;
+
+    // ✅ 住宿連結：有 OSM 座標用座標（帶名稱），否則名稱搜尋
+
+    const hotelGmap=h?((h.lat&&h.lng)?`https://www.google.com/maps/search/?api=1&query=${h.lat},${h.lng}(${encodeURIComponent(h.name)})`:`https://www.google.com/maps/search/${encodeURIComponent(h.name+(h.address?' '+h.address:''))}`):'';
+
+    // ✅ 餐廳連結
+
+    const foodGmap=f?((f.lat&&f.lng)?`https://www.google.com/maps/search/?api=1&query=${f.lat},${f.lng}(${encodeURIComponent(f.name)})`:`https://www.google.com/maps/search/${encodeURIComponent(f.name+(f.address?' '+f.address:''))}`):'';
+
+    const div=document.createElement('div'); div.className='it-row';
+
+    div.innerHTML=`
+
+      <div class="it-day">Day ${stop.day}</div>
+
+      <div class="it-city">${stop.name}</div>
+
+      <div class="it-hotel">${h?`<a href="${hotelGmap}" target="_blank" style="color:var(--text2);text-decoration:none;">${h.name} ↗</a>`:'（未選）'}</div>
+
+      <div class="it-food">${f?`<a href="${foodGmap}" target="_blank" style="color:var(--text2);text-decoration:none;">${f.name} ↗</a>`:'（未選）'}</div>
+
+      <div class="it-gmaps"><a href="${cityGmap}" target="_blank">📍 城市</a></div>
+
+      <div class="it-cost">$${dayCost.toLocaleString()}</div>
+
+    `;
+
+    rows.appendChild(div);
+
+  });
+
+}
+
+
+
+// ── EXPORT ──
+
+function exportGoogleMaps(){
+
+  const stops=stopsData;
+
+  const MAX_WP=8; // Google Maps 免費版 waypoints 上限
+
+  const numWP=stops.length-2;
+
+
+
+  if(numWP<=MAX_WP){
+
+    // 單一 URL
+
+    const origin=`${stops[0].lat},${stops[0].lng}`;
+
+    const dest=`${stops[stops.length-1].lat},${stops[stops.length-1].lng}`;
+
+    const wp=stops.slice(1,-1).map(s=>`${s.lat},${s.lng}`).join('|');
+
+    window.open(`https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${dest}&waypoints=${encodeURIComponent(wp)}&travelmode=bicycling`,'_blank');
+
+  } else {
+
+    // 超過 8 個 waypoints → 自動分段
+
+    const chunkSize=MAX_WP+1; // 每段含起訖最多 MAX_WP+2 個城市
+
+    const links=[];
+
+    for(let i=0;i<stops.length-1;i+=chunkSize){
+
+      const chunk=stops.slice(i,Math.min(i+chunkSize+1,stops.length));
+
+      if(chunk.length<2) break;
+
+      const origin=`${chunk[0].lat},${chunk[0].lng}`;
+
+      const dest=`${chunk[chunk.length-1].lat},${chunk[chunk.length-1].lng}`;
+
+      const wp=chunk.slice(1,-1).map(s=>`${s.lat},${s.lng}`).join('|');
+
+      let url=`https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${dest}&travelmode=bicycling`;
+
+      if(wp) url+=`&waypoints=${encodeURIComponent(wp)}`;
+
+      links.push({label:`${chunk[0].name} → ${chunk[chunk.length-1].name}`,url});
+
+    }
+
+    const win=window.open('','_blank','width=640,height=520');
+
+    const rows=links.map((l,i)=>`
+
+      <div style="margin-bottom:18px;padding:14px;background:#f5f5f3;border-radius:10px;">
+
+        <strong>段落 ${i+1}：${l.label}</strong><br>
+
+        <a href="${l.url}" target="_blank" style="color:#2563A8;font-size:13px;">🗺 開啟 Google 地圖 ↗</a>
+
+      </div>`).join('');
+
+    win.document.write(`<html><body style="font-family:sans-serif;padding:24px;line-height:1.7;background:#fafafa;">
+
+      <h2 style="font-size:18px;">🚴 分段路線（共 ${links.length} 段）</h2>
+
+      <p style="font-size:13px;color:#666;">路線城市超過 ${MAX_WP+2} 個，已自動拆分為多段連結</p>
+
+      ${rows}</body></html>`);
+
+    win.document.close();
+
+  }
+
+}
+
+
+
+function exportDayByDay(){
+
+  // Open modal with day-by-day links
+
+  let txt='逐日 Google Maps 路線連結：\n\n';
+
+  stopsData.forEach((s,i)=>{
+
+    if(i===0) return;
+
+    const prev=stopsData[i-1];
+
+    const url=`https://www.google.com/maps/dir/${prev.lat},${prev.lng}/${s.lat},${s.lng}`;
+
+    txt+=`Day ${s.day}: ${prev.name} → ${s.name}\n${url}\n\n`;
+
+  });
+
+  // Show in a simple modal (demo)
+
+  const win=window.open('','_blank','width=500,height=600');
+
+  win.document.write(`<pre style="font-family:monospace;padding:20px;font-size:13px;line-height:1.8;">${txt}</pre>`);
+
+  win.document.close();
+
+}
+
+
+
+function copyItinerary(){
+
+  let txt='🚴 台灣環島行程規劃\n';
+
+  txt+='='.repeat(30)+'\n\n';
+
+  stopsData.forEach(stop=>{
+
+    const s=selected[stop.id];
+
+    const h=s.hotel!==null?stop.hotels[s.hotel].name:'未選';
+
+    const f=s.food!==null?stop.foods[s.food].name:'未選';
+
+    const cost=(s.hotel!==null?stop.hotels[s.hotel].price:0)+(s.food!==null?stop.foods[s.food].price:0);
+
+    txt+=`Day ${stop.day} · ${stop.name}（${stop.km} km 累計）\n`;
+
+    txt+=`🏨 住宿：${h}\n🍽 餐廳：${f}\n💰 當日：$${cost.toLocaleString()}\n`;
+
+    txt+=`📍 地圖：https://maps.google.com/?q=${stop.lat},${stop.lng}\n\n`;
+
+  });
+
+  txt+=`\n總費用：$${calcTotal().toLocaleString()} / 預算 $${state.budget.toLocaleString()}\n`;
+
+  navigator.clipboard.writeText(txt).then(()=>{
+
+    const t=document.createElement('div'); t.className='toast';
+
+    t.innerHTML='✓ 行程摘要已複製（含 Google Maps 連結）';
+
+    document.body.appendChild(t); setTimeout(()=>t.remove(),2500);
+
+  });
+
+}
+
+
+
+function saveProgress(){
+
+  const data={state,selected};
+
+  try{
+
+    localStorage.setItem('taiwan_cycling_plan',JSON.stringify(data));
+
+    const t=document.createElement('div'); t.className='toast';
+
+    t.innerHTML='💾 進度已儲存到瀏覽器';
+
+    document.body.appendChild(t); setTimeout(()=>t.remove(),2000);
+
+  }catch(e){
+
+    alert('儲存失敗，請確認瀏覽器允許本地儲存');
+
+  }
+
+}
+
+
+
+// ── INIT ──
+
+buildStopsPreview();
+
+window.addEventListener('resize',()=>{ if(map) map.invalidateSize(); });
+
+</script>
+
+</body>
+
+</html>
